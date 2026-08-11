@@ -1,0 +1,3141 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pavel Hauzner (1936–2022) — Muž, který sbíral paměť</title>
+<meta name="description" content="Památce Pavla Hauznera — plzeňského pamětníka, sběratele a soudního znalce v oboru filatelie. Příběh chlapce, který u tábora amerických vojáků našel celoživotní vášeň.">
+<link rel="canonical" href="https://pavelhauzner.cz/">
+<link rel="alternate" hreflang="cs" href="https://pavelhauzner.cz/">
+<link rel="alternate" hreflang="en" href="https://pavelhauzner.cz/en/">
+<link rel="alternate" hreflang="x-default" href="https://pavelhauzner.cz/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pavel Hauzner (1936–2022) — Muž, který sbíral paměť">
+<meta property="og:description" content="Památce plzeňského filatelisty, pamětníka osvobození a soudního znalce. Příběh chlapce, který u tábora americké armády našel celoživotní vášeň.">
+<meta property="og:url" content="https://pavelhauzner.cz/">
+<meta property="og:image" content="https://pavelhauzner.cz/assets/web/portrait_present.jpg">
+<meta property="og:locale" content="cs_CZ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PAVEL HAUZNER — memoriál
+   Archivní / filatelistická estetika, moderní animace
+   ============================================================ */
+:root {
+  --paper:      #f4eddd;
+  --paper-deep: #ece2cc;
+  --paper-card: #faf5e9;
+  --ink:        #22303f;
+  --ink-soft:   #4a5568;
+  --ink-faint:  #8a90a0;
+  --red:        #a83c2e;
+  --red-soft:   #c05a4b;
+  --blue:       #2f5378;
+  --blue-soft:  #58779a;
+  --gold:       #ab8342;
+  --line:       rgba(34, 48, 63, .16);
+  --serif:  "Playfair Display", Georgia, "Times New Roman", serif;
+  --body:   "Lora", Georgia, serif;
+  --mono:   "IBM Plex Mono", "Consolas", monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.75;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--red); color: var(--paper); }
+
+/* ---------- zrno papíru ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: .35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+/* ---------- letecký pruh (par avion) ---------- */
+.airmail {
+  height: 10px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--red) 0 18px,
+    var(--paper-card) 18px 36px,
+    var(--blue) 36px 54px,
+    var(--paper-card) 54px 72px
+  );
+}
+.airmail--fixed { position: fixed; top: 0; left: 0; right: 0; z-index: 100; }
+
+/* ---------- navigace ---------- */
+nav {
+  position: fixed;
+  top: 10px; left: 0; right: 0;
+  z-index: 90;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px clamp(20px, 5vw, 56px);
+  transition: background .4s ease, box-shadow .4s ease, backdrop-filter .4s ease;
+}
+nav.scrolled {
+  background: rgba(244, 237, 221, .88);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.nav-brand {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.nav-brand b { color: var(--red); font-weight: 500; }
+.nav-links { display: flex; align-items: center; gap: clamp(12px, 2.2vw, 28px); }
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-decoration: none;
+  position: relative;
+  padding: 4px 0;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 1.5px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .35s cubic-bezier(.65,.05,.36,1);
+}
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+@media (max-width: 900px) { .nav-links { display: none; } }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding: 120px 24px 80px;
+  overflow: hidden;
+}
+
+.hero-inner { text-align: center; position: relative; z-index: 5; max-width: 1000px; }
+
+.hero-kicker {
+  font-family: var(--mono);
+  font-size: clamp(11px, 1.4vw, 13px);
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 1s .3s cubic-bezier(.2,.7,.3,1) forwards;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(52px, 11vw, 150px);
+  line-height: .98;
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+.hero h1 .line { display: block; overflow: hidden; }
+.hero h1 .line span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: riseIn 1.1s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.hero h1 .line:nth-child(2) span { animation-delay: .15s; }
+
+.hero-years {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 34px;
+  opacity: 0;
+  animation: fadeUp 1s .8s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.hero-years .rule { height: 1px; width: clamp(40px, 8vw, 110px); background: var(--ink-faint); }
+.hero-years span {
+  font-family: var(--mono);
+  font-size: clamp(14px, 2vw, 18px);
+  letter-spacing: .3em;
+  color: var(--ink-soft);
+}
+
+.hero-sub {
+  margin: 26px auto 0;
+  max-width: 620px;
+  font-size: clamp(16px, 2vw, 19px);
+  font-style: italic;
+  color: var(--ink-soft);
+  opacity: 0;
+  animation: fadeUp 1s 1.05s cubic-bezier(.2,.7,.3,1) forwards;
+}
+
+/* pamětní známka s portrétem + razítko */
+.hero-seal {
+  position: absolute;
+  top: clamp(90px, 13vh, 150px);
+  right: clamp(3%, 7vw, 11%);
+  width: clamp(150px, 17vw, 235px);
+  z-index: 6;
+  pointer-events: none;
+}
+.hero-stamp {
+  width: 100%;
+  transform: rotate(6deg);
+  filter: drop-shadow(0 18px 34px rgba(34,48,63,.32));
+  opacity: 0;
+  animation: fadeUp 1.1s .85s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.hero-stamp svg { width: 100%; height: auto; display: block; }
+.hero-stamp image { filter: sepia(.12) contrast(1.03); }
+@media (max-width: 760px) {
+  .hero-seal { position: relative; top: auto; right: auto; width: 132px; margin: -6px auto 10px; }
+}
+
+/* otočné poštovní razítko */
+.postmark {
+  position: absolute;
+  width: clamp(150px, 22vw, 250px);
+  aspect-ratio: 1;
+  opacity: 0;
+  animation: stampIn 0.9s 1.35s cubic-bezier(.34,1.56,.64,1) forwards;
+  z-index: 6;
+  pointer-events: none;
+}
+.postmark--hero { left: -38%; bottom: -14%; width: 82%; transform: rotate(12deg); }
+.postmark svg { width: 100%; height: 100%; animation: spinSlow 40s linear infinite; }
+.postmark text {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 3.5px;
+  fill: var(--red);
+}
+.postmark circle { stroke: var(--red); fill: none; }
+
+/* plovoucí známky v pozadí hera */
+.float-stamp {
+  position: absolute;
+  z-index: 2;
+  will-change: transform;
+  filter: drop-shadow(0 12px 24px rgba(34,48,63,.18));
+  opacity: 0;
+  animation: fadeUp 1.4s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.float-stamp--1 { top: 16%; left: 6%;  width: clamp(90px, 12vw, 170px); animation-delay: 1.2s; transform: rotate(-9deg); }
+.float-stamp--2 { bottom: 12%; right: 8%; width: clamp(100px, 13vw, 185px); animation-delay: 1.45s; transform: rotate(7deg); }
+.float-stamp--3 { bottom: 18%; left: 12%; width: clamp(70px, 9vw, 130px);  animation-delay: 1.7s; transform: rotate(4deg); }
+@media (max-width: 760px) {
+  .float-stamp--3 { display: none; }
+  .float-stamp--1 { top: 10%; left: 2%; }
+  .float-stamp--2 { bottom: 1%; right: -34px; width: 96px; opacity: 0; animation-name: fadeUp; }
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 26px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  opacity: 0;
+  animation: fadeUp 1s 2s forwards;
+}
+.scroll-hint::after {
+  content: "";
+  width: 1px; height: 44px;
+  background: linear-gradient(var(--ink-faint), transparent);
+  animation: dropLine 2s ease-in-out infinite;
+}
+
+/* ============================================================
+   SEKCE — společné
+   ============================================================ */
+section { position: relative; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: clamp(80px, 12vh, 150px) clamp(22px, 5vw, 56px); }
+
+.sec-head { margin-bottom: clamp(44px, 7vh, 80px); }
+.sec-label {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 18px;
+}
+.sec-label::before { content: ""; width: 40px; height: 1.5px; background: var(--red); }
+.sec-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(34px, 5.5vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  max-width: 18ch;
+}
+.sec-title em { font-style: italic; color: var(--red); }
+
+/* reveal na scroll */
+.reveal { opacity: 0; transform: translateY(42px); transition: opacity .9s cubic-bezier(.2,.7,.3,1), transform .9s cubic-bezier(.2,.7,.3,1); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal[data-delay="1"] { transition-delay: .12s; }
+.reveal[data-delay="2"] { transition-delay: .24s; }
+.reveal[data-delay="3"] { transition-delay: .36s; }
+
+/* ============================================================
+   ÚVODNÍ CITÁT
+   ============================================================ */
+.intro { background: var(--paper-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.intro .wrap { display: grid; grid-template-columns: 1fr; gap: 40px; text-align: center; max-width: 900px; }
+.big-quote {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3.6vw, 42px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.big-quote mark { background: none; color: var(--red); }
+.quote-src {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ============================================================
+   MEDAILON — dva portréty
+   ============================================================ */
+.medailon .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 80px); align-items: center; }
+@media (max-width: 860px) { .medailon .wrap { grid-template-columns: 1fr; } }
+.medailon-text p { color: var(--ink-soft); }
+.medailon-text p + p { margin-top: 16px; }
+.medailon-text p strong { color: var(--ink); }
+.portraits { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vw, 28px); align-items: start; }
+.photo-frame {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  padding: 12px 12px 14px;
+  box-shadow: 0 16px 40px -14px rgba(34,48,63,.35);
+  position: relative;
+}
+.photo-frame:nth-child(1) { transform: rotate(-2.5deg); margin-top: 22px; }
+.photo-frame:nth-child(2) { transform: rotate(1.8deg); }
+.photo-frame img { width: 100%; display: block; filter: sepia(.12) contrast(1.02); }
+.photo-frame figcaption {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 10px;
+  text-align: center;
+  line-height: 1.7;
+}
+/* fotorůžky */
+.photo-frame::before, .photo-frame::after,
+.photo-frame .corner-b::before, .photo-frame .corner-b::after {
+  content: "";
+  position: absolute;
+  width: 26px; height: 26px;
+  background: rgba(171, 131, 66, .28);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.photo-frame::before { top: -4px; left: -4px; }
+.photo-frame::after  { top: -4px; right: -4px; transform: scaleX(-1); }
+.photo-frame .corner-b::before { bottom: -4px; left: -4px; transform: scaleY(-1); }
+.photo-frame .corner-b::after  { bottom: -4px; right: -4px; transform: scale(-1); }
+
+/* ============================================================
+   KAPITOLY VZPOMÍNEK
+   ============================================================ */
+.chapters { background: var(--paper-deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(90px, 150px) 1fr;
+  gap: clamp(24px, 4vw, 60px);
+  padding: clamp(40px, 6vh, 70px) 0;
+}
+.chapter + .chapter { border-top: 1px dashed var(--line); }
+@media (max-width: 700px) { .chapter { grid-template-columns: 1fr; gap: 18px; } }
+.chapter-no {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(48px, 7vw, 84px);
+  line-height: 1;
+  color: var(--red);
+  opacity: .85;
+}
+.chapter-no small {
+  display: block;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: 12px;
+}
+.chapter h3 {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  max-width: 24ch;
+}
+.chapter p { max-width: 66ch; color: var(--ink-soft); }
+.chapter p + p { margin-top: 14px; }
+.chapter blockquote {
+  margin: 22px 0 4px;
+  padding: 18px 24px;
+  border-left: 3px solid var(--gold);
+  background: var(--paper-card);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 58ch;
+  box-shadow: 0 2px 14px rgba(34,48,63,.06);
+}
+.chapter blockquote footer {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ============================================================
+   ČASOVÁ OSA
+   ============================================================ */
+.timeline-wrap { position: relative; }
+.tl-line {
+  position: absolute;
+  left: clamp(19px, 4vw, 39px);
+  top: 0; bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+.tl-line .progress {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: var(--red);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.tl-item {
+  position: relative;
+  padding: 0 0 clamp(48px, 7vh, 84px) clamp(64px, 10vw, 120px);
+}
+.tl-item:last-child { padding-bottom: 20px; }
+.tl-dot {
+  position: absolute;
+  left: clamp(8px, 2.8vw, 28px);
+  top: 6px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  background: var(--paper);
+  display: grid; place-items: center;
+}
+.tl-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); transform: scale(0); transition: transform .5s .3s cubic-bezier(.34,1.56,.64,1); }
+.tl-item.in .tl-dot::after { transform: scale(1); }
+.tl-year {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .26em;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+.tl-item h3 {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  max-width: 24ch;
+}
+.tl-item p { max-width: 62ch; color: var(--ink-soft); }
+.tl-item blockquote {
+  margin-top: 18px;
+  padding: 16px 22px;
+  border-left: 3px solid var(--gold);
+  background: var(--paper-card);
+  font-style: italic;
+  color: var(--ink);
+  max-width: 56ch;
+  box-shadow: 0 2px 14px rgba(34,48,63,.06);
+}
+.tl-item blockquote footer {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ============================================================
+   ALBUM — galerie
+   ============================================================ */
+.album { background: var(--paper); }
+.album-group-title {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin: clamp(40px, 6vh, 64px) 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--line);
+  font-weight: 500;
+}
+.album-group-title:first-of-type { margin-top: 0; }
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: clamp(22px, 3.5vw, 40px);
+}
+.album-item {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  padding: 12px 12px 16px;
+  box-shadow: 0 14px 34px -14px rgba(34,48,63,.3);
+  cursor: zoom-in;
+  transition: transform .5s cubic-bezier(.2,.7,.3,1), box-shadow .5s;
+  position: relative;
+}
+.album-item:nth-child(odd)  { transform: rotate(-1.3deg); }
+.album-item:nth-child(even) { transform: rotate(1.1deg); }
+.album-item:hover { transform: rotate(0) translateY(-8px); box-shadow: 0 26px 54px -18px rgba(34,48,63,.42); z-index: 3; }
+.album-item .img-wrap { overflow: hidden; background: var(--paper-deep); }
+.album-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  filter: sepia(.14) contrast(1.02);
+  transition: transform .8s cubic-bezier(.2,.7,.3,1);
+}
+.album-item:hover img { transform: scale(1.05); }
+.album-item figcaption {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 12px;
+  line-height: 1.7;
+}
+.album-item figcaption b { color: var(--red); font-weight: 500; display: block; }
+
+/* lightbox */
+.lightbox {
+  position: fixed; inset: 0;
+  background: rgba(24, 32, 43, .93);
+  display: grid; place-items: center;
+  z-index: 300;
+  padding: clamp(16px, 4vw, 60px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox figure {
+  max-width: min(1100px, 94vw);
+  max-height: 90vh;
+  display: flex; flex-direction: column; gap: 14px;
+  transform: scale(.94);
+  transition: transform .35s cubic-bezier(.2,.7,.3,1);
+}
+.lightbox.open figure { transform: scale(1); }
+.lightbox img {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border: 6px solid var(--paper-card);
+  box-shadow: 0 40px 90px -20px rgba(0,0,0,.6);
+}
+.lightbox figcaption {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(244,237,221,.8);
+  text-align: center;
+}
+.lightbox .close-btn {
+  position: absolute;
+  top: 22px; right: 26px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .2em;
+  color: rgba(244,237,221,.8);
+  background: none;
+  border: 1px solid rgba(244,237,221,.35);
+  padding: 10px 16px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background .3s, color .3s;
+}
+.lightbox .close-btn:hover { background: var(--paper); color: var(--ink); }
+
+/* ============================================================
+   VIDEO
+   ============================================================ */
+.video-sec { background: var(--ink); color: var(--paper); }
+.video-sec .sec-label { color: var(--gold); }
+.video-sec .sec-label::before { background: var(--gold); }
+.video-sec .sec-title { color: var(--paper); }
+.video-sec .sec-title em { color: var(--gold); }
+.video-sec .sec-head p { color: rgba(244,237,221,.65); max-width: 62ch; margin-top: 18px; }
+.video-group-title {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: clamp(44px, 7vh, 70px) 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(244,237,221,.18);
+  font-weight: 500;
+}
+.video-group-title:first-of-type { margin-top: 0; }
+.video-note {
+  color: rgba(244,237,221,.65);
+  max-width: 68ch;
+  margin-bottom: 26px;
+  font-size: 15.5px;
+}
+.video-frame {
+  position: relative;
+  background: var(--paper-card);
+  padding: clamp(10px, 1.6vw, 18px);
+  box-shadow: 0 30px 80px -24px rgba(0,0,0,.6);
+}
+/* filmový pás nahoře a dole */
+.video-frame::before, .video-frame::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 14px;
+  background-image: repeating-linear-gradient(90deg, var(--ink) 0 14px, transparent 14px 30px);
+  opacity: .18;
+}
+.video-frame::before { top: -20px; }
+.video-frame::after  { bottom: -20px; }
+.video-frame .ratio {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #101820;
+}
+.video-frame iframe {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border: 0;
+}
+.video-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(244,237,221,.55);
+}
+.video-meta a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(171,131,66,.4); padding-bottom: 2px; }
+.video-meta a:hover { border-color: var(--gold); }
+
+/* ---------- přehrávač kapitol ---------- */
+.chapters-player {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.chap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 34px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px 18px;
+  background: rgba(244,237,221,.05);
+  border: 1px solid rgba(244,237,221,.14);
+  cursor: pointer;
+  transition: background .3s, border-color .3s, transform .3s;
+  overflow: hidden;
+}
+.chap:hover { background: rgba(244,237,221,.1); border-color: var(--gold); transform: translateX(4px); }
+.chap.playing { background: rgba(171,131,66,.14); border-color: var(--gold); }
+.chap-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  display: grid; place-items: center;
+  color: var(--gold);
+  font-size: 13px;
+  padding-left: 3px;
+  transition: background .3s, color .3s;
+}
+.chap.playing .chap-btn { background: var(--gold); color: var(--ink); padding-left: 0; }
+.chap-no {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+  color: rgba(244,237,221,.4);
+}
+.chap-title {
+  font-family: var(--serif);
+  font-size: clamp(16px, 2vw, 19px);
+  font-weight: 600;
+  color: var(--paper);
+  line-height: 1.3;
+}
+.chap-dur {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .12em;
+  color: rgba(244,237,221,.5);
+}
+.chap-bar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 3px;
+  background: rgba(244,237,221,.1);
+}
+.chap-progress {
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  transition: width .25s linear;
+}
+@media (max-width: 560px) {
+  .chap { grid-template-columns: 40px 1fr auto; }
+  .chap-no { display: none; }
+}
+
+/* ============================================================
+   SBÍRKA — mřížka „známek"
+   ============================================================ */
+.collection { background: var(--ink); color: var(--paper); border-top: 1px solid rgba(244,237,221,.1); }
+.collection .sec-label { color: var(--gold); }
+.collection .sec-label::before { background: var(--gold); }
+.collection .sec-title { color: var(--paper); }
+.collection .sec-title em { color: var(--gold); }
+.collection .sec-head p { color: rgba(244,237,221,.65); max-width: 60ch; margin-top: 18px; }
+
+.stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: clamp(20px, 3vw, 30px);
+}
+.stamp-card {
+  --hole: 5px;
+  --gap: 19px;
+  color: var(--ink);
+  padding: 18px;
+  /* perforace známky — „vykousnuté" půlkruhy podél okrajů */
+  background-color: var(--paper-card);
+  background-image:
+    radial-gradient(circle var(--hole) at 50% 0,   var(--ink) 99%, transparent 100%),
+    radial-gradient(circle var(--hole) at 50% 100%, var(--ink) 99%, transparent 100%),
+    radial-gradient(circle var(--hole) at 0 50%,   var(--ink) 99%, transparent 100%),
+    radial-gradient(circle var(--hole) at 100% 50%, var(--ink) 99%, transparent 100%);
+  background-size:
+    var(--gap) calc(var(--hole) * 2),
+    var(--gap) calc(var(--hole) * 2),
+    calc(var(--hole) * 2) var(--gap),
+    calc(var(--hole) * 2) var(--gap);
+  background-position: top, bottom, left, right;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  transition: transform .5s cubic-bezier(.2,.7,.3,1);
+}
+.stamp-card:hover { transform: translateY(-8px) rotate(-1deg); }
+.stamp-card-inner {
+  border: 1.5px solid var(--line);
+  padding: 26px 22px 22px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.stamp-ico { width: 54px; height: 54px; }
+.stamp-ico svg { width: 100%; height: 100%; }
+.stamp-card h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.stamp-card p { font-size: 15px; line-height: 1.65; color: var(--ink-soft); flex: 1; }
+.awards-title {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: clamp(44px, 7vh, 70px) 0 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(244,237,221,.18);
+  font-weight: 500;
+}
+.awards { display: flex; flex-direction: column; gap: 14px; }
+.award-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 18px;
+  align-items: start;
+  padding: 16px 20px;
+  background: rgba(244,237,221,.05);
+  border: 1px solid rgba(244,237,221,.12);
+}
+@media (max-width: 620px) { .award-row { grid-template-columns: 1fr; gap: 8px; } }
+.award-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-top: 4px;
+}
+.award-row p { color: rgba(244,237,221,.7); font-size: 15px; line-height: 1.7; }
+.award-row strong, .award-row em { color: var(--gold); font-style: italic; }
+.award-row strong { font-style: normal; }
+
+/* ============================================================
+   KOMIKS
+   ============================================================ */
+.comic { background: var(--paper-deep); border-top: 1px solid var(--line); }
+.comic-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
+@media (max-width: 860px) { .comic-grid { grid-template-columns: 1fr; } }
+.comic p { color: var(--ink-soft); }
+.comic p + p { margin-top: 16px; }
+.comic p strong { color: var(--ink); }
+.comic-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.comic-btn {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--paper);
+  background: var(--red);
+  padding: 14px 22px;
+  transition: background .3s, transform .3s;
+}
+.comic-btn:hover { background: var(--ink); transform: translateY(-2px); }
+.comic-btn--ghost { background: none; color: var(--red); border: 1.5px solid var(--red); }
+.comic-btn--ghost:hover { background: var(--red); color: var(--paper); }
+.comic-visual { position: relative; padding: 10px 0 30px; }
+.comic-panel {
+  background: var(--paper-card);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 rgba(34,48,63,.25);
+  transform: rotate(-1.5deg);
+  overflow: hidden;
+}
+.panel-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .22em;
+  padding: 8px 12px;
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink);
+  background: var(--paper);
+}
+.panel-art svg { display: block; width: 100%; height: auto; }
+.comic-bubble {
+  position: relative;
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 20px 24px;
+  margin: -18px 0 0 clamp(10px, 3vw, 40px);
+  transform: rotate(1deg);
+  box-shadow: 4px 4px 0 rgba(34,48,63,.2);
+}
+.comic-bubble::before {
+  content: "";
+  position: absolute;
+  top: -14px; left: 42px;
+  width: 22px; height: 22px;
+  background: #fff;
+  border-left: 2.5px solid var(--ink);
+  border-top: 2.5px solid var(--ink);
+  transform: rotate(30deg) skewX(20deg);
+}
+.comic-bubble p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.comic-bubble .bubble-src {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.stamp-card .denom {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--red);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+/* ============================================================
+   ODKAZ / LEGACY
+   ============================================================ */
+.legacy .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 6vw, 90px); align-items: start; }
+@media (max-width: 860px) { .legacy .wrap { grid-template-columns: 1fr; } }
+.legacy p + p { margin-top: 18px; }
+.legacy p { color: var(--ink-soft); }
+.legacy p strong { color: var(--ink); }
+
+.env-visual { position: relative; padding: 30px 0; }
+.envelope {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px -18px rgba(34,48,63,.3);
+  padding: clamp(24px, 4vw, 44px);
+  transform: rotate(2deg);
+  position: relative;
+}
+.envelope .addr {
+  font-family: var(--mono);
+  font-size: clamp(12px, 1.6vw, 14px);
+  line-height: 2.1;
+  color: var(--ink-soft);
+}
+.envelope .addr b { color: var(--ink); font-weight: 500; }
+.envelope .env-stamp {
+  position: absolute;
+  top: 18px; right: 18px;
+  width: clamp(64px, 8vw, 92px);
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 4px 10px rgba(34,48,63,.2));
+}
+.envelope .env-mark {
+  position: absolute;
+  top: 8px; right: 84px;
+  width: clamp(76px, 9vw, 108px);
+  opacity: .75;
+  transform: rotate(-10deg);
+}
+.envelope .env-mark text { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; fill: var(--ink-soft); }
+.envelope .env-mark circle { stroke: var(--ink-soft); fill: none; }
+
+/* ============================================================
+   EPILOG
+   ============================================================ */
+.epilog { background: var(--paper-deep); border-top: 1px solid var(--line); }
+.epilog-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(36px, 6vw, 80px); align-items: start; }
+@media (max-width: 860px) { .epilog-grid { grid-template-columns: 1fr; } }
+.epilog-text p { color: var(--ink-soft); }
+.epilog-text p + p, .epilog-text blockquote + p { margin-top: 18px; }
+.epilog-text p strong { color: var(--ink); }
+.epilog-text blockquote {
+  margin: 24px 0 0;
+  padding: 20px 26px;
+  border-left: 3px solid var(--red);
+  background: var(--paper-card);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.55;
+  color: var(--ink);
+  box-shadow: 0 2px 14px rgba(34,48,63,.06);
+}
+.epilog-text blockquote footer {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 10.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.epilog-visuals { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vw, 26px); }
+.epilog-visuals .album-item:nth-child(1) { transform: rotate(-1.6deg); }
+.epilog-visuals .album-item:nth-child(2) { transform: rotate(1.4deg); }
+
+/* ============================================================
+   PRAMENY
+   ============================================================ */
+.sources { background: var(--paper-deep); border-top: 1px solid var(--line); }
+.source-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.source-card {
+  display: block;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  padding: 26px 24px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform .4s cubic-bezier(.2,.7,.3,1), box-shadow .4s, border-color .4s;
+}
+.source-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px -14px rgba(34,48,63,.25);
+  border-color: var(--red);
+}
+.source-card .src-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+.source-card h3 { font-family: var(--serif); font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.source-card p { font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+.source-card .go {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+/* ============================================================
+   PATIČKA
+   ============================================================ */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  background: var(--ink);
+  color: rgba(244,237,221,.7);
+  text-align: center;
+  padding: clamp(60px, 10vh, 110px) 24px 40px;
+  position: relative;
+}
+.site-footer .memorial {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 3vw, 30px);
+  color: var(--paper);
+  max-width: 30ch;
+  margin: 0 auto 30px;
+  line-height: 1.5;
+}
+.site-footer .years {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .34em;
+  color: var(--gold);
+  margin-bottom: 44px;
+}
+.site-footer .colophon {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(244,237,221,.45);
+  border-top: 1px solid rgba(244,237,221,.12);
+  padding-top: 28px;
+  max-width: 860px;
+  margin: 0 auto;
+  line-height: 2.4;
+}
+.footer-mail {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(171,131,66,.4);
+  padding-bottom: 1px;
+  transition: color .3s, border-color .3s;
+}
+.footer-mail:hover { color: var(--paper); border-color: var(--paper); }
+.site-footer .colophon-credits {
+  font-size: 9px;
+  letter-spacing: .1em;
+  color: rgba(244,237,221,.28);
+}
+
+/* ============================================================
+   ANIMACE
+   ============================================================ */
+@keyframes riseIn   { to { transform: translateY(0); } }
+@keyframes fadeUp   { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes stampIn  { 0% { opacity: 0; transform: scale(1.6) rotate(12deg); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(1) rotate(12deg); } }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes dropLine { 0% { transform: scaleY(0); transform-origin: top; } 45% { transform: scaleY(1); transform-origin: top; } 55% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@keyframes floatY   { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }
+
+.float-stamp .float-inner { animation: floatY 7s ease-in-out infinite; }
+.float-stamp--2 .float-inner { animation-duration: 9s; animation-delay: 1.2s; }
+.float-stamp--3 .float-inner { animation-duration: 8s; animation-delay: .6s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+  .hero h1 .line span { transform: none; }
+  .hero-kicker, .hero-years, .hero-sub, .postmark, .float-stamp, .scroll-hint { opacity: 1; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   MODERNÍ VRSTVA — glass, hloubka ostrosti, animace, symetrie
+   ============================================================ */
+
+/* ---- scroll progress ---- */
+.progress-bar {
+  position: fixed;
+  top: 10px; left: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 101;
+  pointer-events: none;
+}
+
+/* ---- glass navigace ---- */
+nav.scrolled {
+  background: rgba(244, 237, 221, .55);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: 0 1px 0 rgba(34,48,63,.1), 0 12px 40px -18px rgba(34,48,63,.25);
+}
+
+/* ---- reveal s rozostřením (hloubka ostrosti) ---- */
+.reveal {
+  filter: blur(9px);
+  transition: opacity .95s cubic-bezier(.2,.7,.3,1), transform .95s cubic-bezier(.2,.7,.3,1), filter .95s cubic-bezier(.2,.7,.3,1);
+}
+.reveal.in { filter: blur(0); }
+
+/* ---- podtržení akcentu v nadpisech ---- */
+.sec-title em { position: relative; z-index: 1; }
+.sec-title em::after {
+  content: "";
+  position: absolute;
+  left: -2%; bottom: .08em;
+  width: 104%; height: .16em;
+  background: currentColor;
+  opacity: .16;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.1s .45s cubic-bezier(.2,.7,.2,1);
+  z-index: -1;
+}
+.sec-title.in em::after { transform: scaleX(1); }
+
+/* ---- hero: hloubkové vrstvy ---- */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(38% 30% at 18% 22%, rgba(168,60,46,.09), transparent 70%),
+    radial-gradient(34% 30% at 82% 70%, rgba(47,83,120,.1), transparent 70%),
+    radial-gradient(26% 24% at 70% 16%, rgba(171,131,66,.08), transparent 70%);
+  filter: blur(70px);
+  pointer-events: none;
+}
+.float-stamp--2 { filter: drop-shadow(0 12px 24px rgba(34,48,63,.16)) blur(1.1px); }
+.float-stamp--3 { filter: drop-shadow(0 10px 20px rgba(34,48,63,.14)) blur(2.2px); }
+.hero-inner { will-change: transform, filter; }
+.hero-stamp { transform: none; rotate: 6deg; }
+
+/* ---- aurora v tmavých sekcích + glass panely ---- */
+.video-sec, .collection { overflow: hidden; }
+.video-sec::before, .collection::before {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  background:
+    radial-gradient(30% 26% at 12% 18%, rgba(171,131,66,.14), transparent 70%),
+    radial-gradient(30% 26% at 88% 80%, rgba(88,119,154,.16), transparent 70%),
+    radial-gradient(24% 22% at 74% 12%, rgba(168,60,46,.1), transparent 70%);
+  filter: blur(70px);
+  pointer-events: none;
+}
+.video-sec .wrap, .collection .wrap { position: relative; }
+.chap, .award-row {
+  background: rgba(244,237,221,.055);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: rgba(244,237,221,.16);
+}
+.video-frame { backdrop-filter: none; }
+
+/* ---- hloubka ostrosti při hoveru mřížek ---- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .album-item, .stamp-card, .source-card, .chap {
+    transition-property: transform, box-shadow, filter, opacity, background, border-color;
+    transition-duration: .5s;
+    transition-timing-function: cubic-bezier(.2,.7,.3,1);
+  }
+  .album-grid:hover .album-item:not(:hover) { filter: blur(2.2px) saturate(.85); opacity: .72; }
+  .album-grid:hover .album-item:hover { filter: none; }
+  .stamp-grid:hover .stamp-card:not(:hover) { filter: blur(2px); opacity: .72; }
+  .source-list:hover .source-card:not(:hover) { filter: blur(1.6px); opacity: .78; }
+  .chapters-player:hover .chap:not(:hover):not(.playing) { filter: blur(1.2px); opacity: .75; }
+}
+
+/* ---- lightbox: sklo + hloubka ---- */
+.lightbox {
+  background: rgba(24, 32, 43, .72);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+.lightbox .close-btn {
+  background: rgba(244,237,221,.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ---- marquee ---- */
+.marquee {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+  background: var(--paper);
+  padding: 14px 0;
+  position: relative;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeX 160s linear infinite;
+}
+.marquee span {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+  padding-right: 2em;
+}
+.marquee span b { color: var(--red); font-weight: 500; }
+@keyframes marqueeX { to { transform: translateX(-50%); } }
+
+/* ---- lesk na tlačítkách ---- */
+.comic-btn { position: relative; overflow: hidden; }
+.comic-btn::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -130%;
+  width: 60%; height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,.4), transparent);
+  transform: skewX(-20deg);
+  transition: left .65s ease;
+}
+.comic-btn:hover::after { left: 140%; }
+
+/* ---- symetrické mřížky ---- */
+/* album = masonry sloupce: fotky v PŮVODNÍM poměru stran, bez ořezu;
+   sloupce se výškově samy vyvažují, takže nevznikají díry ani sirotci */
+.album-grid {
+  display: block;
+  columns: 3;
+  column-gap: clamp(22px, 3.5vw, 40px);
+}
+.album-item {
+  margin-bottom: clamp(22px, 3.5vw, 40px);
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+}
+.album-item img {
+  aspect-ratio: auto;
+  object-fit: unset;
+  height: auto;
+}
+.epilog-visuals .album-item img { aspect-ratio: auto !important; object-fit: unset !important; }
+@media (max-width: 980px) { .album-grid { columns: 2; } }
+@media (max-width: 560px) { .album-grid { columns: 1; } }
+
+.source-list { grid-template-columns: repeat(3, 1fr); }
+.stamp-grid { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 980px) {
+  .album-grid { grid-template-columns: repeat(2, 1fr); }
+  .source-list { grid-template-columns: repeat(2, 1fr); }
+  .stamp-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .album-grid { grid-template-columns: 1fr; }
+  .source-list { grid-template-columns: 1fr; }
+  .stamp-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { filter: none; }
+  .float-stamp--2, .float-stamp--3 { filter: drop-shadow(0 12px 24px rgba(34,48,63,.16)); }
+  .marquee-track { animation: none; }
+}
+
+/* ============================================================
+   CESTA DOPISU — jeden prvek putující celým scrollem
+   ============================================================ */
+.journey {
+  position: fixed;
+  top: 0; left: 24px;
+  width: 280px;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .7s ease;
+  filter: drop-shadow(0 20px 34px rgba(34,48,63,.28));
+  will-change: transform;
+}
+.journey.visible { opacity: 1; }
+.journey-inner { animation: floatY 7.5s ease-in-out infinite; }
+.journey svg { display: block; width: 100%; height: auto; overflow: visible; }
+.j-stamp, .j-mark, .j-done { transform-box: fill-box; transform-origin: center; opacity: 0; }
+.j-stamp {
+  transform: scale(1.8) rotate(10deg) translateY(-14px);
+  transition: opacity .45s ease, transform .55s cubic-bezier(.34,1.56,.64,1);
+}
+.j-mark {
+  transform: scale(1.6);
+  transition: opacity .35s ease, transform .45s cubic-bezier(.34,1.56,.64,1);
+}
+.j-done {
+  transform: scale(1.25);
+  transition: opacity .5s ease, transform .55s cubic-bezier(.34,1.56,.64,1);
+}
+.j-line {
+  opacity: 0;
+  transform: translateY(7px);
+  transform-box: fill-box;
+  transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.3,1);
+}
+.j-line:nth-of-type(2) { transition-delay: .3s; }
+.j-line:nth-of-type(3) { transition-delay: .6s; }
+.journey.s1 .j-stamp { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+.journey.s2 .j-mark { opacity: 1; transform: scale(1); }
+.journey.s3 .j-line { opacity: 1; transform: translateY(0); }
+.journey.s4 .j-done { opacity: 1; transform: scale(1); }
+@media (max-width: 1100px) { .journey { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .journey { display: none !important; } }
+
+/* ---- letová trasa s milníky (pravá ulička) ---- */
+.journey-route {
+  position: fixed;
+  top: 0; right: 24px;
+  height: 100vh;
+  width: 90px;
+  z-index: 60;
+  pointer-events: none;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+.journey-route.visible { opacity: 1; }
+.route-line-svg {
+  position: absolute;
+  left: 50%; top: 0;
+  width: 12px; height: 100%;
+  transform: translateX(-50%);
+  opacity: .22;
+}
+.journey-route .wp {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.journey-route .wp-dot {
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  border: 2px solid var(--ink-faint);
+  background: var(--paper);
+  transition: border-color .5s, background .5s, box-shadow .5s, transform .5s cubic-bezier(.34,1.56,.64,1);
+}
+.journey-route .wp-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+  background: rgba(255,253,246,.94);
+  border: 1px solid rgba(34,48,63,.2);
+  border-radius: 7px;
+  padding: 5px 11px 6px;
+  box-shadow: 0 8px 20px -8px rgba(34,48,63,.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  /* fáze 1: bublina — před přeletem schovaná */
+  opacity: 0;
+  transform: translateX(-10px) scale(.8);
+  transform-origin: left center;
+  transition:
+    opacity .45s cubic-bezier(.2,.7,.3,1),
+    transform .5s cubic-bezier(.34,1.56,.64,1),
+    background .5s, border-color .5s;
+}
+.journey-route .wp.hit .wp-text {
+  opacity: 1;
+  transform: none;
+  border-color: rgba(168,60,46,.5);
+}
+.journey-route .wp.on-dark .wp-text {
+  background: rgba(30,42,58,.88);
+  border-color: rgba(244,237,221,.28);
+}
+.journey-route .wp-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--ink-soft);
+  /* fáze 2: letopočet — přijde po bublině */
+  opacity: 0;
+  transform: translateY(5px);
+  transition: color .5s, opacity .45s ease, transform .45s cubic-bezier(.2,.7,.3,1);
+}
+.journey-route .wp.hit .wp-label {
+  opacity: .95;
+  transform: none;
+  transition-delay: 0s, .25s, .25s;
+}
+.journey-route .wp-word {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--red);
+  /* fáze 3: popis — přijde jako poslední */
+  opacity: 0;
+  transform: translateX(-7px);
+  transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.3,1);
+  white-space: nowrap;
+}
+.journey-route .wp.hit .wp-word { transition-delay: .5s, .5s; }
+.journey-route .wp.hit .wp-dot {
+  border-color: var(--red);
+  background: var(--red);
+  transform: scale(1.15);
+  animation: wpPing .9s ease-out;
+}
+.journey-route .wp.hit .wp-label { color: var(--red); opacity: 1; }
+.journey-route .wp.hit .wp-word { opacity: .9; transform: none; }
+@keyframes wpPing {
+  0% { box-shadow: 0 0 0 0 rgba(168,60,46,.4); }
+  100% { box-shadow: 0 0 0 16px rgba(168,60,46,0); }
+}
+/* zjemnění trasy na koncích + viditelnost na světlém i tmavém pozadí */
+.route-line-svg {
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  color: #8f8f8f;
+  mix-blend-mode: difference;
+  opacity: .55 !important;
+}
+/* milníky nad tmavou sekcí se přebarví do papírové */
+.journey-route .wp.on-dark .wp-dot {
+  border-color: rgba(244,237,221,.65);
+  background: rgba(34,48,63,.4);
+}
+.journey-route .wp.on-dark .wp-label { color: rgba(244,237,221,.8); opacity: .85; }
+.journey-route .wp.on-dark.hit .wp-dot { border-color: var(--red-soft); background: var(--red-soft); }
+.journey-route .wp.on-dark.hit .wp-label { color: var(--gold); }
+.journey-route .wp.on-dark .wp-word { color: var(--gold); }
+.route-plane-el {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 46px;
+  margin-left: -23px;
+  color: var(--red);
+  filter: drop-shadow(0 8px 14px rgba(34,48,63,.32));
+  will-change: transform;
+}
+/* otáčení letadla podle směru scrollu */
+.route-plane-el svg {
+  transition: transform .55s cubic-bezier(.2,.7,.3,1);
+  transform-origin: 50% 50%;
+}
+/* letadlo nad tmavou sekcí — světlé zbarvení, ať nesplývá */
+.route-plane-el svg path,
+.route-plane-el svg rect,
+.route-plane-el svg circle,
+.route-plane-el svg ellipse { transition: fill .45s ease, opacity .45s ease; }
+.route-plane-el.on-dark svg [fill="#22303f"] { fill: #f4eddd; }
+.route-plane-el.on-dark svg [fill="#8fa7bc"] { fill: #22303f; }
+.route-plane-el.on-dark svg [fill="#2f5378"] { fill: #6b8cad; }
+.route-plane-el.on-dark svg ellipse[fill="#22303f"] { fill: #000; opacity: .3; }
+.route-plane-el.on-dark { filter: drop-shadow(0 8px 16px rgba(0,0,0,.5)); }
+/* kondenzační stopa za letadlem */
+.route-trail {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 2.5px;
+  height: 84px;
+  margin-left: -1.25px;
+  margin-bottom: -6px;
+  background: linear-gradient(to top, rgba(168,60,46,.4), rgba(168,60,46,0));
+  -webkit-mask-image: repeating-linear-gradient(to top, #000 0 7px, transparent 7px 13px);
+  mask-image: repeating-linear-gradient(to top, #000 0 7px, transparent 7px 13px);
+  transition: opacity .3s;
+}
+/* při letu vzhůru je stopa pod letadlem */
+.route-plane-el.up .route-trail {
+  bottom: auto;
+  top: 100%;
+  margin-bottom: 0;
+  margin-top: -6px;
+  background: linear-gradient(to bottom, rgba(168,60,46,.4), rgba(168,60,46,0));
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 7px, transparent 7px 13px);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 7px, transparent 7px 13px);
+}
+@media (max-width: 1100px) { .journey-route { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .journey-route { display: none !important; } }
+
+/* jazykový přepínač s vlaječkou */
+.nav-links a.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: clamp(4px, 1vw, 16px);
+  padding: 7px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255,253,246,.75);
+  box-shadow: 0 5px 14px -7px rgba(34,48,63,.3);
+  color: var(--ink);
+  transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+.nav-links a.lang-switch::after { display: none; }
+.nav-links a.lang-switch:hover {
+  border-color: var(--red);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -8px rgba(34,48,63,.4);
+}
+.lang-switch .flag {
+  width: 19px;
+  height: 13px;
+  border-radius: 2.5px;
+  display: block;
+  box-shadow: 0 0 0 1px rgba(34,48,63,.18);
+}
+
+/* letecke finale — pocta: pilotni kridla s hvezdou nad oblacnosti */
+.route-clouds {
+  position: absolute;
+  left: 50%;
+  top: 85.5%;
+  width: 170px;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity .9s ease;
+  pointer-events: none;
+}
+.route-clouds svg { display: block; width: 100%; overflow: visible; }
+.journey-route.final .route-clouds { opacity: 1; }
+/* insignie: dustojny nastup, zadne pruziny */
+.hv-insignia {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: translateY(9px);
+  transition: opacity 1.3s ease .35s, transform 1.5s cubic-bezier(.25,.6,.3,1) .35s;
+  filter: drop-shadow(0 4px 14px rgba(171,131,66,.35));
+}
+.journey-route.final .hv-insignia { opacity: 1; transform: translateY(0); }
+.hv-halo { animation: hvHalo 7s ease-in-out infinite; }
+@keyframes hvHalo {
+  0%, 100% { opacity: .3; }
+  50% { opacity: .55; }
+}
+/* pasy oblacnosti se vykresli a sotva znatelne pluji */
+.hv-strat path {
+  stroke-dashoffset: var(--L);
+  stroke-dasharray: var(--L);
+  transition: stroke-dashoffset 1.4s ease;
+}
+.hv-s1 { --L: 134; }
+.hv-s2 { --L: 102; transition-delay: .25s; }
+.hv-s3 { --L: 70; transition-delay: .5s; }
+.journey-route.final .hv-strat path { stroke-dashoffset: 0; }
+.journey-route.final .hv-s2 { transition-delay: .25s; }
+.journey-route.final .hv-s3 { transition-delay: .5s; }
+.hv-strat { animation: hvStratDrift 18s ease-in-out infinite; }
+@keyframes hvStratDrift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-4px); }
+}
+}
+.journey-route.final .route-clouds { opacity: .96; }
+.journey-route.final .route-plane-el {
+  opacity: 0;
+  transition: opacity 1.4s ease .15s;
+}
+.journey-route.final .route-trail { opacity: 0; }
+.route-plane-el { transition: opacity .8s ease; }
+
+/* značka v hlavičce */
+.nav-brand { display: flex; flex-direction: column; line-height: 1.4; }
+.nav-brand .nav-name {
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: .18em;
+  color: var(--ink);
+}
+.nav-brand .nav-years {
+  font-weight: 400;
+  color: var(--red);
+}
+.nav-brand .nav-sub {
+  font-size: 8.5px;
+  letter-spacing: .2em;
+  color: var(--ink-faint);
+  margin-top: 2px;
+}
+
+/* ============================================================
+   FILATELISTICKÉ POZADÍ — dekorace animované scrollem
+   ============================================================ */
+section > .wrap { position: relative; z-index: 1; }
+.medailon, .chapters, #pribeh, .album, .legacy, .sources { overflow: hidden; }
+.bg-deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  color: var(--ink);
+  will-change: transform;
+}
+.bg-deco svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* obří razítko u časové osy — otáčí se se scrollem */
+.deco-postmark {
+  top: 4%; right: -160px;
+  width: clamp(300px, 30vw, 480px);
+  opacity: .06;
+}
+/* vlnovky poštovního znehodnocení — vykreslují se */
+.deco-waves {
+  bottom: 2%; left: -110px;
+  width: clamp(260px, 24vw, 420px);
+  opacity: .08;
+}
+.deco-waves--sources { top: 10%; right: -80px; left: auto; bottom: auto; }
+/* obrys známky s perforací — pluje paralaxou */
+.deco-stamp {
+  top: 2%; right: 1%;
+  width: clamp(180px, 17vw, 270px);
+  opacity: .06;
+}
+.deco-stamp--album { top: auto; bottom: 4%; left: 2%; right: auto; width: clamp(180px, 19vw, 300px); }
+/* letecká trasa s letadélkem napříč sekcí kapitol */
+.deco-route {
+  inset: 0 0 auto 0;
+  width: 100%;
+  opacity: .11;
+}
+.deco-route .plane {
+  offset-path: path("M -40 150 C 300 30, 700 250, 1100 90 S 1700 130, 1980 60");
+  offset-distance: calc(var(--p, 0) * 100%);
+  offset-rotate: auto;
+}
+/* PAR AVION obrys u odkazu — sune se do strany */
+.deco-avion {
+  bottom: 1%; right: -3%; left: auto;
+  width: clamp(360px, 42vw, 700px);
+  opacity: .05;
+}
+.deco-avion text {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 110px;
+  letter-spacing: .12em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+@media (max-width: 1100px) {
+  .deco-postmark, .deco-avion, .deco-route, .deco-stamp, .deco-waves { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-deco { transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="airmail airmail--fixed" aria-hidden="true"></div>
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+<!-- Letová trasa s milníky — pravá ulička -->
+<div class="journey-route" id="journeyRoute" aria-hidden="true">
+  <svg class="route-line-svg" viewBox="0 0 12 1000" preserveAspectRatio="none">
+    <line class="route-line" x1="6" y1="0" x2="6" y2="1000" stroke="currentColor" stroke-width="2.5" stroke-dasharray="10 12" stroke-linecap="round"/>
+  </svg>
+  <div class="wp" style="top: 16%;"><span class="wp-dot"></span><span class="wp-text"><span class="wp-label">1936</span><span class="wp-word">narození</span></span></div>
+  <div class="wp" style="top: 32%;"><span class="wp-dot"></span><span class="wp-text"><span class="wp-label">1945</span><span class="wp-word">osvobození</span></span></div>
+  <div class="wp" style="top: 48%;"><span class="wp-dot"></span><span class="wp-text"><span class="wp-label">1956</span><span class="wp-word">vojna</span></span></div>
+  <div class="wp" style="top: 64%;"><span class="wp-dot"></span><span class="wp-text"><span class="wp-label">1989</span><span class="wp-word">svoboda</span></span></div>
+  <div class="wp" style="top: 80%;"><span class="wp-dot"></span><span class="wp-text"><span class="wp-label">2022</span><span class="wp-word">odkaz</span></span></div>
+  <div class="route-plane-el">
+    <div class="route-trail"></div>
+    <svg viewBox="0 0 60 64" xmlns="http://www.w3.org/2000/svg">
+      <g>
+        <ellipse cx="30" cy="30" rx="26" ry="5" fill="#22303f" opacity=".12" transform="translate(1.5 3)"/>
+        <path d="M30 3 C33.2 9 33.8 16 33.8 24 L33.8 42 C33.8 48 32.4 55 30 60 C27.6 55 26.2 48 26.2 42 L26.2 24 C26.2 16 26.8 9 30 3 Z" fill="#22303f"/>
+        <path d="M28 8 L32 8 L31.4 14 L28.6 14 Z" fill="#8fa7bc"/>
+        <path d="M2 24 L26.2 20.5 L33.8 20.5 L58 24 L58 29 L33.8 30 L26.2 30 L2 29 Z" fill="#22303f"/>
+        <g fill="#22303f">
+          <rect x="13" y="19" width="6.5" height="13" rx="3"/>
+          <rect x="40.5" y="19" width="6.5" height="13" rx="3"/>
+        </g>
+        <g fill="#a83c2e" opacity=".3">
+          <circle cx="16.2" cy="19" r="6"/>
+          <circle cx="43.8" cy="19" r="6"/>
+        </g>
+        <path d="M21 52 L26.2 49 L33.8 49 L39 52 L39 56 L30 54 L21 56 Z" fill="#22303f"/>
+        <circle cx="47" cy="26.5" r="3.4" fill="#2f5378"/>
+        <path d="M47 24.2 L47.8 26 L49.7 26 L48.2 27.2 L48.8 29 L47 27.9 L45.2 29 L45.8 27.2 L44.3 26 L46.2 26 Z" fill="#faf5e9"/>
+        <rect x="2" y="24.6" width="4" height="3.8" fill="#a83c2e"/>
+        <rect x="54" y="24.6" width="4" height="3.8" fill="#a83c2e"/>
+      </g>
+    </svg>
+  </div>
+  <div class="route-clouds" aria-hidden="true">
+    <svg viewBox="0 0 170 130" xmlns="http://www.w3.org/2000/svg">
+      <!-- letecká pocta: pilotní křídla s hvězdou -->
+      <g class="hv-insignia">
+        <g stroke="#ab8342" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M64 32 C50 23 34 21 16 26 C28 31 39 33 50 37"/>
+          <path d="M62 39 C50 34 37 34 25 39 C35 42 45 43 55 45"/>
+          <path d="M61 46 C52 43 43 44 35 48 C43 50 51 50 58 51"/>
+          <path d="M106 32 C120 23 136 21 154 26 C142 31 131 33 120 37"/>
+          <path d="M108 39 C120 34 133 34 145 39 C135 42 125 43 115 45"/>
+          <path d="M109 46 C118 43 127 44 135 48 C127 50 119 50 112 51"/>
+        </g>
+        <circle class="hv-halo" cx="85" cy="39" r="22" fill="none" stroke="#ab8342" stroke-width="1" opacity=".3"/>
+        <circle cx="85" cy="39" r="16.5" fill="none" stroke="#ab8342" stroke-width="2.4"/>
+        <path class="hv-star" d="M85 27.5 L88.6 34.9 L96.8 36.1 L90.9 41.8 L92.3 50 L85 46.1 L77.7 50 L79.1 41.8 L73.2 36.1 L81.4 34.9 Z" fill="#f4eddd"/>
+        <text x="85" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="3" fill="#ab8342">1936 ✦ 2022</text>
+      </g>
+      <!-- zdrženlivé pásy oblačnosti -->
+      <g class="hv-strat" stroke="#c9d2dc" fill="none" stroke-linecap="round">
+        <path class="hv-s1" d="M18 96 H152" stroke-width="5" opacity=".5"/>
+        <path class="hv-s2" d="M34 107 H136" stroke-width="4" opacity=".36"/>
+        <path class="hv-s3" d="M50 117 H120" stroke-width="3" opacity=".24"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- Cesta dopisu — jediný prvek putující celým scrollem -->
+<div class="journey" id="journey" aria-hidden="true">
+  <div class="journey-inner">
+    <svg viewBox="0 0 340 250" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="jPaper" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fdfaf2"/>
+          <stop offset=".55" stop-color="#f7f1e2"/>
+          <stop offset="1" stop-color="#eee5d0"/>
+        </linearGradient>
+        <pattern id="jStripe" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="28" height="28" fill="#faf5e9"/>
+          <rect x="0" width="9" height="28" fill="#a83c2e"/>
+          <rect x="14" width="9" height="28" fill="#2f5378"/>
+        </pattern>
+        <filter id="jRough" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>
+        </filter>
+      </defs>
+      <path d="M4 4 H336 V246 H4 Z M15 15 H325 V235 H15 Z" fill="url(#jStripe)" fill-rule="evenodd"/>
+      <rect x="4" y="4" width="332" height="242" fill="none" stroke="#22303f" stroke-width="1.6"/>
+      <rect x="15" y="15" width="310" height="220" fill="url(#jPaper)"/>
+      <path d="M15 235 L170 152 L325 235" fill="none" stroke="#d9cdb5" stroke-width="1.4"/>
+      <path d="M15 15 L170 126 L325 15 Z" fill="#f4edda"/>
+      <path d="M15 15 L170 126 L325 15" fill="none" stroke="#c2b598" stroke-width="1.4"/>
+      <path d="M15 15 L170 126 L325 15 L325 22 L170 133 L15 22 Z" fill="#22303f" opacity=".05"/>
+      <g transform="translate(30 198) rotate(-2)">
+        <rect width="96" height="27" rx="3.5" fill="#2f5378"/>
+        <rect x="2.5" y="2.5" width="91" height="22" rx="2" fill="none" stroke="#faf5e9" stroke-width="1.2"/>
+        <text x="48" y="18" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="2.5" fill="#faf5e9">PAR AVION</text>
+      </g>
+      <g class="j-addr" font-family="Playfair Display, Georgia, serif" font-style="italic" fill="#39445a">
+        <text class="j-line" x="128" y="163" font-size="19">Pan Pavel Hauzner</text>
+        <text class="j-line" x="128" y="188" font-size="16">Dvořákova ulice</text>
+        <text class="j-line" x="128" y="211" font-size="15">Pilsen, Czech Republic</text>
+      </g>
+      <g class="j-stamp">
+        <g transform="rotate(3 285 70)">
+          <rect x="254" y="30" width="64" height="80" fill="#22303f" opacity=".14" transform="translate(2.5 3.5)"/>
+          <rect x="254" y="30" width="64" height="80" fill="#fbf7ec" stroke="#cfc5ac" stroke-width="2.6" stroke-dasharray="0.1 7.1" stroke-linecap="round"/>
+          <rect x="259" y="35" width="54" height="70" fill="#e9eef2"/>
+          <rect x="260.5" y="36.5" width="51" height="67" fill="none" stroke="#2f5378" stroke-width="1.8"/>
+          <text x="286" y="47" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" letter-spacing="1" fill="#2f5378">U.S. POSTAGE</text>
+          <g stroke="#9fb3c4" stroke-width=".9">
+            <line x1="264" y1="56" x2="308" y2="56"/><line x1="264" y1="62" x2="308" y2="62"/><line x1="264" y1="68" x2="308" y2="68"/>
+          </g>
+          <g fill="#2f5378">
+            <path d="M266 80 Q286 66 306 80 L286 76 Z"/>
+            <path d="M283.5 62 L288.5 62 L287 78 L285 78 Z"/>
+            <path d="M280 84 L292 84 L286 92 Z"/>
+          </g>
+          <text x="286" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="8" letter-spacing="1.5" fill="#2f5378">AIR MAIL</text>
+          <text x="270" y="101" font-family="Georgia, serif" font-weight="bold" font-size="9" fill="#a83c2e">6¢</text>
+        </g>
+      </g>
+      <g class="j-mark">
+        <g filter="url(#jRough)" opacity=".82">
+          <circle cx="262" cy="76" r="41" fill="none" stroke="#a83c2e" stroke-width="3"/>
+          <circle cx="262" cy="76" r="29" fill="none" stroke="#a83c2e" stroke-width="1.5"/>
+          <text x="262" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.5" fill="#a83c2e">PLZEŇ 1</text>
+          <text x="262" y="80" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1" fill="#a83c2e">6.V.45</text>
+          <text x="262" y="93" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="5.8" letter-spacing="1" fill="#a83c2e">ČESKOSLOVENSKO</text>
+          <g stroke="#a83c2e" stroke-width="3.4" stroke-linecap="round">
+            <line x1="146" y1="60" x2="216" y2="60"/>
+            <line x1="142" y1="70" x2="214" y2="70"/>
+            <line x1="140" y1="80" x2="214" y2="80"/>
+            <line x1="142" y1="90" x2="216" y2="90"/>
+          </g>
+        </g>
+      </g>
+      <g class="j-done">
+        <g filter="url(#jRough)" transform="rotate(-7 122 122)" opacity=".88">
+          <rect x="42" y="100" width="160" height="42" rx="5" fill="none" stroke="#b3382a" stroke-width="3.4"/>
+          <rect x="48" y="106" width="148" height="30" rx="3" fill="none" stroke="#b3382a" stroke-width="1.4"/>
+          <text x="122" y="128" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="19" letter-spacing="4" fill="#b3382a">DORUČENO</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+
+
+<nav id="nav" aria-label="Hlavní navigace">
+  <a class="nav-brand" href="#top"><span class="nav-name">Pavel Hauzner <span class="nav-years">✦ 1936–2022</span></span><span class="nav-sub">filatelista ✦ pamětník ✦ soudní znalec</span></a>
+  <div class="nav-links">
+    <a href="#pribeh">Příběh</a>
+    <a href="#kapitoly">Vzpomínky</a>
+    <a href="#album">Album</a>
+    <a href="#video">Video</a>
+    <a href="#sbirka">Sbírka</a>
+    <a href="#komiks">Komiks</a>
+    <a href="#prameny">Prameny</a>
+    <a href="en/" class="lang-switch" title="English version"><svg class="flag" viewBox="0 0 22 15" xmlns="http://www.w3.org/2000/svg"><rect width="22" height="15" fill="#1a3668"/><path d="M0 0 L22 15 M22 0 L0 15" stroke="#fff" stroke-width="3.4"/><path d="M0 0 L22 15 M22 0 L0 15" stroke="#C8102E" stroke-width="1.4"/><path d="M11 0 V15 M0 7.5 H22" stroke="#fff" stroke-width="5.4"/><path d="M11 0 V15 M0 7.5 H22" stroke="#C8102E" stroke-width="3"/></svg>EN</a>
+  </div>
+</nav>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero" id="top">
+
+  <!-- plovoucí známka 1 — letadlo -->
+  <div class="float-stamp float-stamp--1" data-parallax="0.06" aria-hidden="true">
+    <div class="float-inner">
+    <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <mask id="perf1">
+          <rect width="120" height="150" fill="#fff"/>
+          <g fill="#000">
+            <circle cx="0" cy="0" r="5"/><circle cx="24" cy="0" r="5"/><circle cx="48" cy="0" r="5"/><circle cx="72" cy="0" r="5"/><circle cx="96" cy="0" r="5"/><circle cx="120" cy="0" r="5"/>
+            <circle cx="0" cy="150" r="5"/><circle cx="24" cy="150" r="5"/><circle cx="48" cy="150" r="5"/><circle cx="72" cy="150" r="5"/><circle cx="96" cy="150" r="5"/><circle cx="120" cy="150" r="5"/>
+            <circle cx="0" cy="30" r="5"/><circle cx="0" cy="60" r="5"/><circle cx="0" cy="90" r="5"/><circle cx="0" cy="120" r="5"/>
+            <circle cx="120" cy="30" r="5"/><circle cx="120" cy="60" r="5"/><circle cx="120" cy="90" r="5"/><circle cx="120" cy="120" r="5"/>
+          </g>
+        </mask>
+      </defs>
+      <g mask="url(#perf1)">
+        <rect width="120" height="150" fill="#faf5e9"/>
+        <rect x="10" y="10" width="100" height="130" fill="none" stroke="#2f5378" stroke-width="2"/>
+        <text x="60" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#2f5378" letter-spacing="1">U.S. AIR MAIL</text>
+        <g fill="#2f5378">
+          <path d="M25 80 L60 62 L95 80 L60 74 Z"/>
+          <path d="M56 50 L64 50 L62 78 L58 78 Z"/>
+          <path d="M52 92 L68 92 L60 80 Z"/>
+        </g>
+        <path d="M20 100 Q 60 88 100 100" fill="none" stroke="#c05a4b" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <text x="60" y="126" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#a83c2e">6¢</text>
+      </g>
+    </svg>
+    </div>
+  </div>
+
+  <!-- plovoucí známka 2 — Plzeň 1945 -->
+  <div class="float-stamp float-stamp--2" data-parallax="-0.05" aria-hidden="true">
+    <div class="float-inner">
+    <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+      <g mask="url(#perf1)">
+        <rect width="120" height="150" fill="#faf5e9"/>
+        <rect x="10" y="10" width="100" height="130" fill="none" stroke="#a83c2e" stroke-width="2"/>
+        <text x="60" y="32" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#a83c2e" letter-spacing="2">PLZEŇ</text>
+        <g fill="#a83c2e">
+          <rect x="52" y="52" width="16" height="52"/>
+          <path d="M52 52 L60 34 L68 52 Z"/>
+          <path d="M58 34 L60 26 L62 34 Z"/>
+          <rect x="34" y="76" width="14" height="28"/>
+          <path d="M34 76 L41 64 L48 76 Z"/>
+          <rect x="72" y="76" width="14" height="28"/>
+          <path d="M72 76 L79 64 L86 76 Z"/>
+          <rect x="28" y="104" width="64" height="4"/>
+        </g>
+        <text x="60" y="128" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#22303f">1945</text>
+      </g>
+    </svg>
+    </div>
+  </div>
+
+  <!-- plovoucí známka 3 — hvězda -->
+  <div class="float-stamp float-stamp--3" data-parallax="0.09" aria-hidden="true">
+    <div class="float-inner">
+    <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+      <g mask="url(#perf1)">
+        <rect width="120" height="150" fill="#faf5e9"/>
+        <rect x="10" y="10" width="100" height="130" fill="none" stroke="#ab8342" stroke-width="2"/>
+        <path d="M60 40 L67 60 L88 60 L71 73 L77 94 L60 81 L43 94 L49 73 L32 60 L53 60 Z" fill="#ab8342"/>
+        <text x="60" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#22303f" letter-spacing="1.5">LIBERATION</text>
+      </g>
+    </svg>
+    </div>
+  </div>
+
+  <!-- pamětní známka s portrétem + razítko -->
+  <div class="hero-seal">
+    <div class="hero-stamp" role="img" aria-label="Portrét Pavla Hauznera na pamětní známce">
+      <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+        <g mask="url(#perf1)">
+          <rect width="120" height="150" fill="#faf5e9"/>
+          <image href="assets/web/portrait_present.jpg" x="9" y="9" width="102" height="114" preserveAspectRatio="xMidYMin slice"/>
+          <rect x="9" y="9" width="102" height="114" fill="none" stroke="#22303f" stroke-width="2"/>
+          <text x="60" y="134" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="bold" fill="#22303f" letter-spacing="1.2">PAVEL HAUZNER</text>
+          <text x="60" y="145" text-anchor="middle" font-family="Georgia, serif" font-size="8" fill="#a83c2e" letter-spacing="2">1936 — 2022</text>
+        </g>
+      </svg>
+    </div>
+    <div class="postmark postmark--hero" aria-hidden="true">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="circPath" d="M 100,100 m -74,0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0"/>
+        </defs>
+        <circle cx="100" cy="100" r="92" stroke-width="2.5"/>
+        <circle cx="100" cy="100" r="56" stroke-width="1.5"/>
+        <text><textPath href="#circPath" startOffset="0%">PLZEŇ ✦ 6. V. 1945 ✦ PAMĚŤ ✦ SVOBODA ✦ </textPath></text>
+        <text x="100" y="96" text-anchor="middle" style="font-size:13px; letter-spacing:2px;">POLNÍ</text>
+        <text x="100" y="114" text-anchor="middle" style="font-size:13px; letter-spacing:2px;">POŠTA</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-inner">
+    <p class="hero-kicker">Pamětník ✦ Sběratel ✦ Soudní znalec</p>
+    <h1>
+      <span class="line"><span>Pavel</span></span>
+      <span class="line"><span>Hauzner</span></span>
+    </h1>
+    <div class="hero-years">
+      <span class="rule"></span>
+      <span>1936 — 2022</span>
+      <span class="rule"></span>
+    </div>
+    <p class="hero-sub">Muž, který v odpadní jámě u tábora amerických vojáků našel poklad — a celý život pak sbíral to, co jiní chtěli zapomenout.</p>
+  </div>
+
+  <div class="scroll-hint">Listujte</div>
+</header>
+
+<!-- ============================ ÚVODNÍ CITÁT ============================ -->
+<section class="intro">
+  <div class="wrap">
+    <blockquote class="big-quote reveal">
+      „My jako kluci jsme do tý díry vždycky vlezli
+      a ta <mark>letadla</mark> jsme si z těch dopisů strhávali."
+    </blockquote>
+    <p class="quote-src reveal" data-delay="1">— Pavel Hauzner o květnu 1945, kdy jako devítiletý našel u tábora US Army své první známky</p>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>PAR AVION <b>✦</b> PLZEŇ <b>✦</b> 6. V. 1945 <b>✦</b> POLNÍ POŠTA <b>✦</b> U.S. ARMY <b>✦</b> SVOBODA <b>✦</b> PAMĚŤ <b>✦</b> FILATELIE <b>✦</b> 1936–2022 <b>✦</b>&nbsp;</span>
+    <span>PAR AVION <b>✦</b> PLZEŇ <b>✦</b> 6. V. 1945 <b>✦</b> POLNÍ POŠTA <b>✦</b> U.S. ARMY <b>✦</b> SVOBODA <b>✦</b> PAMĚŤ <b>✦</b> FILATELIE <b>✦</b> 1936–2022 <b>✦</b>&nbsp;</span>
+    <span>PAR AVION <b>✦</b> PLZEŇ <b>✦</b> 6. V. 1945 <b>✦</b> POLNÍ POŠTA <b>✦</b> U.S. ARMY <b>✦</b> SVOBODA <b>✦</b> PAMĚŤ <b>✦</b> FILATELIE <b>✦</b> 1936–2022 <b>✦</b>&nbsp;</span>
+    <span>PAR AVION <b>✦</b> PLZEŇ <b>✦</b> 6. V. 1945 <b>✦</b> POLNÍ POŠTA <b>✦</b> U.S. ARMY <b>✦</b> SVOBODA <b>✦</b> PAMĚŤ <b>✦</b> FILATELIE <b>✦</b> 1936–2022 <b>✦</b>&nbsp;</span>
+    <span>PAR AVION <b>✦</b> PLZEŇ <b>✦</b> 6. V. 1945 <b>✦</b> POLNÍ POŠTA <b>✦</b> U.S. ARMY <b>✦</b> SVOBODA <b>✦</b> PAMĚŤ <b>✦</b> FILATELIE <b>✦</b> 1936–2022 <b>✦</b>&nbsp;</span>
+    <span>PAR AVION <b>✦</b> PLZEŇ <b>✦</b> 6. V. 1945 <b>✦</b> POLNÍ POŠTA <b>✦</b> U.S. ARMY <b>✦</b> SVOBODA <b>✦</b> PAMĚŤ <b>✦</b> FILATELIE <b>✦</b> 1936–2022 <b>✦</b>&nbsp;</span>
+    <span>PAR AVION <b>✦</b> PLZEŇ <b>✦</b> 6. V. 1945 <b>✦</b> POLNÍ POŠTA <b>✦</b> U.S. ARMY <b>✦</b> SVOBODA <b>✦</b> PAMĚŤ <b>✦</b> FILATELIE <b>✦</b> 1936–2022 <b>✦</b>&nbsp;</span>
+    <span>PAR AVION <b>✦</b> PLZEŇ <b>✦</b> 6. V. 1945 <b>✦</b> POLNÍ POŠTA <b>✦</b> U.S. ARMY <b>✦</b> SVOBODA <b>✦</b> PAMĚŤ <b>✦</b> FILATELIE <b>✦</b> 1936–2022 <b>✦</b>&nbsp;</span>
+  </div>
+</div>
+
+<!-- ============================ MEDAILON ============================ -->
+<section class="medailon" id="medailon">
+  <div class="bg-deco deco-stamp" data-fx="drift" data-amount="90" aria-hidden="true">
+    <svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="8" width="284" height="364" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="0.1 24" stroke-linecap="round"/>
+      <rect x="36" y="36" width="228" height="308" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M150 120 L162 156 L200 156 L169 179 L181 216 L150 193 L119 216 L131 179 L100 156 L138 156 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <line x1="60" y1="290" x2="240" y2="290" stroke="currentColor" stroke-width="2"/>
+      <line x1="85" y1="312" x2="215" y2="312" stroke="currentColor" stroke-width="2"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="medailon-text">
+      <div class="sec-head" style="margin-bottom: 30px;">
+        <p class="sec-label reveal">Medailon</p>
+        <h2 class="sec-title reveal" data-delay="1">Kluk z Roudné, <em>svědek století</em></h2>
+      </div>
+      <p class="reveal" data-delay="1">Pavel Hauzner se narodil <strong>22. ledna 1936 v Plzni</strong> a dětství prožil na Roudné. Formoval ho dědeček — plzeňský stavitel a architekt — a válka, která mu vtrhla do dětství dřív, než stačil vyrůst z krátkých kalhot.</p>
+      <p class="reveal" data-delay="2">Prožil všechny nálety na Plzeň, zažil příchod americké armády i čtyřicet let, kdy se o osvoboditelích ze Západu nesmělo mluvit. Stal se <strong>respektovaným filatelistou, poštovním historikem a soudním znalcem</strong>; jeho unikátní sbírka americké válečné polní pošty dodnes vypráví příběh svobodné Plzně.</p>
+      <p class="reveal" data-delay="3">Zemřel <strong>15. prosince 2022</strong>. Jeho vzpomínky zachovala Paměť národa, Příběhy našich sousedů i komiksová kniha <em>Vyvalte sudy!</em></p>
+    </div>
+    <div class="portraits reveal" data-delay="2">
+      <figure class="photo-frame">
+        <span class="corner-b"></span>
+        <img src="assets/web/portrait_former.jpg" alt="Pavel Hauzner jako mladý voják, 50. léta" loading="lazy">
+        <figcaption>Na vojně u spojovacího vojska ✦ 50. léta</figcaption>
+      </figure>
+      <figure class="photo-frame">
+        <span class="corner-b"></span>
+        <img src="assets/web/portrait_present.jpg" alt="Pavel Hauzner při natáčení pro Paměť národa" loading="lazy">
+        <figcaption>Při natáčení pro Paměť národa ✦ 2017</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ KAPITOLY VZPOMÍNEK ============================ -->
+<section class="chapters" id="kapitoly">
+  <div class="bg-deco deco-route" data-fx="route" aria-hidden="true">
+    <svg viewBox="0 0 1980 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <path class="route-path" d="M -40 150 C 300 30, 700 250, 1100 90 S 1700 130, 2020 60" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round"/>
+      <g class="route-plane">
+        <path d="M -26 2 L 8 -3 L 26 0 L 8 5 Z M -2 -3 L 2 -16 L 7 -15 L 5 -3 Z M -4 4 L 6 4 L 0 13 Z" fill="currentColor"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label reveal">Vzpomínky</p>
+      <h2 class="sec-title reveal" data-delay="1">Kapitoly, které <em>vyprávěl</em></h2>
+    </div>
+
+    <article class="chapter reveal">
+      <div class="chapter-no">I.<small>Kapitola</small></div>
+      <div>
+        <h3>Náš kryt, náš domov</h3>
+        <p>Válku prožil malý Pavel pod německou okupací. Když nad Plzní houkaly sirény, ukrýval se s maminkou a malou sestrou — narodila se v říjnu 1944 — v protileteckém krytu nedaleko Dvořákovy ulice. Tatínek, gymnaziální profesor, musel při náletech zůstávat ve škole; nikdy nebylo jisté, jestli se rodina zase shledá. Město zažilo jedenáct náletů; cílem spojeneckých bombardérů byla především Škodovka, zbrojnice Třetí říše.</p>
+        <p>Při posledním velkém náletu na Škodovy závody v dubnu 1945 bylo sestřeleno jedenáct amerických bombardérů. Na plzeňském nebi tehdy padlo více amerických letců, než kolik lidí zahynulo na zemi — na to pan Hauzner nikdy nezapomněl a padlým letcům se chodil klanět celý život.</p>
+        <blockquote>
+          „Tenkrát v tom sklepu si všichni pochvalovali, jak všude voněla slivovice."
+          <footer>— Pavel Hauzner, Paměť národa</footer>
+        </blockquote>
+      </div>
+    </article>
+
+    <article class="chapter reveal">
+      <div class="chapter-no">II.<small>Kapitola</small></div>
+      <div>
+        <h3>Chrousti, dědeček a jednoruký velitel</h3>
+        <p>Dětství na Roudné, to byl svět klukovských part, chroustů, které s tatínkem pozorovali, a dědečka stavitele, který vnukovi vštípil úctu k řemeslu a k věcem, jež přetrvají. Ale i svět, do kterého vtrhla okupace: s partou českých kluků se pravidelně střetávali s členy Hitlerjugend.</p>
+        <blockquote>
+          „Vždy vyrazili českým klukům vyčinit. Pod dozorem jednorukého velitele se strhla rvačka."
+          <footer>— ze vzpomínek pro Paměť národa</footer>
+        </blockquote>
+      </div>
+    </article>
+
+    <article class="chapter reveal">
+      <div class="chapter-no">III.<small>Kapitola</small></div>
+      <div>
+        <h3>Americká každodennost</h3>
+        <p>Šestého května 1945 vjely do Plzně první americké jednotky. Devítiletého Pavla přitahovalo stanové městečko u borské věznice jako magnet. Vojáci byli k dětem vlídní — rozdávali jídlo, nechali je prolézt každý stan, jeep i polní kuchyni.</p>
+        <blockquote>
+          „Do každýho stanu jste si mohl vlézt. Každej tam měl polní lehátko. Nevyháněli nás."
+          <footer>— Pavel Hauzner, Paměť národa</footer>
+        </blockquote>
+        <p style="margin-top: 18px;">A pak přišel objev, který rozhodl o celém jeho dalším životě: odpadní jáma, kam vojáci vyhazovali přečtené dopisy z domova. Na obálkách zářily barevné známky s letadly. Kluci do jámy lezli a známky si z dopisů strhávali — a Pavel Hauzner právě tam, mezi zmačkanými obálkami americké polní pošty, položil základ sbírky, která ho proslavila.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================ ČASOVÁ OSA ============================ -->
+<section id="pribeh">
+  <div class="bg-deco deco-postmark" data-fx="rotate" data-amount="80" aria-hidden="true">
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="currentColor" stroke-width="4">
+        <circle cx="200" cy="200" r="192"/>
+        <circle cx="200" cy="200" r="134"/>
+      </g>
+      <g stroke="currentColor" stroke-width="3">
+        <line x1="120" y1="185" x2="280" y2="185"/>
+        <line x1="135" y1="215" x2="265" y2="215"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="200" cy="34" r="5"/><circle cx="200" cy="366" r="5"/>
+        <circle cx="34" cy="200" r="5"/><circle cx="366" cy="200" r="5"/>
+        <circle cx="83" cy="83" r="4"/><circle cx="317" cy="83" r="4"/>
+        <circle cx="83" cy="317" r="4"/><circle cx="317" cy="317" r="4"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label reveal">Životní příběh</p>
+      <h2 class="sec-title reveal" data-delay="1">Devět dekád <em>paměti</em></h2>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="tl-line" aria-hidden="true"><div class="progress" id="tlProgress"></div></div>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot" aria-hidden="true"></div>
+        
+        <p class="tl-year">22. LEDNA 1936</p>
+        <h3>Narozen v Plzni</h3>
+        <p>Pavel Hauzner se narodil v Plzni a dětství prožil na Roudné. Výchovně ho formoval dědeček — plzeňský stavitel a architekt, který v něm probudil smysl pro pečlivost a úctu k věcem, jež přetrvají.</p>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot" aria-hidden="true"></div>
+        
+        <p class="tl-year">1939 — 1945</p>
+        <h3>Válečné dětství</h3>
+        <p>Celou druhou světovou válku prožil v okupované Plzni. Zažil všech jedenáct náletů na město — s maminkou a malou sestrou se ukrývali v protileteckém krytu nedaleko Dvořákovy ulice. Při posledním náletu na Škodovy závody bylo sestřeleno jedenáct amerických bombardérů.</p>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot" aria-hidden="true"></div>
+        
+        <p class="tl-year">6. KVĚTNA 1945</p>
+        <h3>Osvobození — Američané v Plzni</h3>
+        <p>Časně ráno vjely do Plzně první americké jednotky a na náměstí Republiky definitivně skončila nacistická vláda. Devítiletého Pavla přitahovalo stanové městečko, které vojáci vybudovali u borské věznice — a právě tam v odpadní jámě našel obálky se známkami letadel, základ celoživotní sbírky.</p>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot" aria-hidden="true"></div>
+        
+        <p class="tl-year">1956</p>
+        <h3>Vojenská služba</h3>
+        <p>Po studiích narukoval na vojnu ke spojovacímu vojsku v Praze-Bohnicích. Sbírku mezitím dál rozšiřoval — i když se z tématu „americká armáda" mezitím stalo téma politicky nebezpečné.</p>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot" aria-hidden="true"></div>
+        
+        <p class="tl-year">1948 — 1989</p>
+        <h3>Tichý strážce paměti</h3>
+        <p>Za komunismu tajně opatroval materiály o americké armádě a jejím podílu na osvobození. V dobách normalizace se pravidelně účastnil pietních vzpomínek na padlé americké letce — v době, kdy se o osvoboditelích ze Západu oficiálně mlčelo, nebo se o nich lhalo.</p>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot" aria-hidden="true"></div>
+        
+        <p class="tl-year">PO ROCE 1989</p>
+        <h3>Pravda konečně na výstavách</h3>
+        <p>Po pádu režimu mohl sbírku poprvé veřejně vystavit. Jeho první výstavu <em>Osvobození Plzně americkou armádou</em> zahájil symbolicky 6. května 1990 generál Antonín Liška, stíhač 311. perutě RAF a bývalý spolužák jeho otce. Následovalo velké množství dalších výstav — mimo jiné na plzeňské radnici — které pomáhaly šířit pravdu o osvobození. Získal několik mezinárodních ocenění — na Světové výstavě PRAGA 2008 pozlacenou medaili — a vystavoval i v zahraničí, naposledy v Bangkoku. Stal se respektovaným expertem, přednášejícím a soudním znalcem v oboru poštovních známek; specializoval se také na perfiny a polní poštu a publikoval v časopise Merkur revue.</p>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot" aria-hidden="true"></div>
+        
+        <p class="tl-year">2013 A 2017</p>
+        <h3>Natáčení pro Paměť národa</h3>
+        <p>V říjnu 2013 natočil své vzpomínky pro archiv Paměti národa v projektu dokumentujícím osvobození západních Čech; v březnu 2017 se k mikrofonu vrátil v projektu Po stopách parašutistů z operace Canonbury, židovské komunity a americké armády v Plzni. Dohromady přes čtyři hodiny vyprávění v největší evropské sbírce svědectví pamětníků.</p>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot" aria-hidden="true"></div>
+        
+        <p class="tl-year">KVĚTEN 2015</p>
+        <h3>Tvář Slavností svobody</h3>
+        <p>K 70. výročí osvobození dostal hlavní roli v televizním spotu Slavností svobody, který natočil režisér Jakub Machala v plzeňské Malé ulici. Spot vysílala Česká televize a kampaň ho zanesla i k veteránským komunitám v zahraničí — z kluka od borského tábora se stala tvář plzeňských oslav.</p>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot" aria-hidden="true"></div>
+        
+        <p class="tl-year">2018</p>
+        <h3>Spoluautorem knihy o kolcích</h3>
+        <p>S Miroslavem Jeníkem vydal publikaci <em>ABC kolků: kam erár nemůže, nalepí kolek!</em> — přehled historie kolků od výtvarného návrhu po rytinu. Národní knihovna ČR ho od té doby eviduje v národních autoritách jako sběratele a soudního znalce v oboru filatelie.</p>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot" aria-hidden="true"></div>
+        
+        <p class="tl-year">5. ZÁŘÍ 2019</p>
+        <h3>Přednáška v Praze</h3>
+        <p>Jako uznávaný poštovní historik přednášel v Klubu filatelistů 00-15 Praha na téma dopravy spěšných zpráv německé říšské pošty — jedno z mnoha vystoupení, jimiž předával své celoživotní poznání dalším generacím sběratelů.</p>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot" aria-hidden="true"></div>
+        
+        <p class="tl-year">2020 — 2021</p>
+        <h3>Komiks, rozhovor a výstava</h3>
+        <p>K 75. výročí osvobození vznikl podle svědectví z Paměti národa komiks <em>Vyvalte sudy!</em>, ilustrovaný studenty Sutnarky. V roce 2021 natočil pan Hauzner obsáhlý videorozhovor pro spolek NEWSPHILA a v mázhauzu plzeňské radnice se představila výstava americké válečné pošty — korespondence vojáků, razítka jednotek i fotografie táborů. Jeho životní téma, konečně tam, kam patřilo.</p>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot" aria-hidden="true"></div>
+        
+        <p class="tl-year">PODZIM 2022</p>
+        <h3>Poslední vyprávění — dětem</h3>
+        <p>Své vzpomínky naposledy svěřil dvěma školačkám z 10. základní školy v Plzni, Haně Kanalošové a Barboře Rabochové, které o něm v projektu Příběhy našich sousedů natočily rozhlasovou reportáž. Český rozhlas Plzeň ji odvysílal 12. prosince 2022.</p>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot" aria-hidden="true"></div>
+        
+        <p class="tl-year">15. PROSINCE 2022</p>
+        <h3>Odešel, sbírka vypráví dál</h3>
+        <p>Pavel Hauzner zemřel náhle 15. prosince 2022 ve věku 86 let. Rodina a přátelé se s ním rozloučili 27. prosince u rodinného hrobu na hřbitově v Plzni-Bolevci. Jeho vzpomínky zůstávají zachyceny v archivu Paměti národa a v projektu Příběhy našich sousedů — známky z odpadní jámy doputovaly dál, než si kdy jejich odesílatelé dokázali představit.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ALBUM ============================ -->
+<section class="album" id="album">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label reveal">Album</p>
+      <h2 class="sec-title reveal" data-delay="1">Fotografie <em>a dokumenty</em></h2>
+      <p class="reveal" data-delay="2" style="color: var(--ink-soft); max-width: 62ch; margin-top: 18px;">Rodinné snímky a fotografie z osobního archivu pana Hauznera, který věnoval Paměti národa — kliknutím na fotografii ji zvětšíte.</p>
+    </div>
+
+    <h3 class="album-group-title reveal">✦ Mladá léta</h3>
+    <div class="album-grid">
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_13930.jpg" data-full="assets/web/pn_13930.jpg" alt="Pavel Hauzner jako miminko v roce 1936" loading="lazy"></div>
+        <figcaption><b>Rok 1936</b> Pavel Hauzner krátce po narození ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="1" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_13929.jpg" data-full="assets/web/pn_13929.jpg" alt="Malý Pavel na houpacím koni" loading="lazy"></div>
+        <figcaption><b>Na houpacím koni</b> ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="2" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41884.jpg" data-full="assets/web/pn_41884.jpg" alt="Pavel Hauzner s rodiči v okně vagonu, 1938" loading="lazy"></div>
+        <figcaption><b>S rodiči, 1938</b> ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_13933.jpg" data-full="assets/web/pn_13933.jpg" alt="S tatínkem na dvoře v Dvořákově ulici" loading="lazy"></div>
+        <figcaption><b>S tatínkem</b> na dvoře v Dvořákově ulici — v pozadí sběrný koš na potravinový odpad ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="1" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_13931.jpg" data-full="assets/web/pn_13931.jpg" alt="S bratrancem Františkem" loading="lazy"></div>
+        <figcaption><b>S bratrancem Františkem</b> který po válce emigroval do Jihoafrické republiky ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="2" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_13935.jpg" data-full="assets/web/pn_13935.jpg" alt="Tři kamarádi, Pavel Hauzner uprostřed" loading="lazy"></div>
+        <figcaption><b>Tři kamarádi</b> Pavel uprostřed ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_13936.jpg" data-full="assets/web/pn_13936.jpg" alt="Válečná léta v Lipnici" loading="lazy"></div>
+        <figcaption><b>Válka v Lipnici</b> léta strávená na venkově ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="1" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41886.jpg" data-full="assets/web/pn_41886.jpg" alt="Pavel Hauzner stojící na posledním skautském táboře, Lipí u Manětína" loading="lazy"></div>
+        <figcaption><b>Poslední skautský tábor</b> Lipí u Manětína — Pavel stojící ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="2" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_13934.jpg" data-full="assets/web/pn_13934.jpg" alt="Na motocyklu se sestrou na konci 40. let" loading="lazy"></div>
+        <figcaption><b>Na motocyklu</b> se sestrou, konec 40. let ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/portrait_former.jpg" data-full="assets/web/portrait_former.jpg" alt="Pavel Hauzner na vojně, 1956" loading="lazy"></div>
+        <figcaption><b>Na vojně, 1956</b> u spojovacího vojska v Praze-Bohnicích ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="1" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41890.jpg" data-full="assets/web/pn_41890.jpg" alt="Portrét Pavla Hauznera z vojny, 1957" loading="lazy"></div>
+        <figcaption><b>Vojna, 1957</b> ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="2" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41892.jpg" data-full="assets/web/pn_41892.jpg" alt="Pavel Hauzner s manželkou v Rumunsku, 1962" loading="lazy"></div>
+        <figcaption><b>S manželkou</b> Rumunsko, 1962 ✦ archiv Paměti národa</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="album-group-title reveal">✦ Válečná Plzeň a osvobození — z archivu pamětníka</h3>
+    <div class="album-grid">
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41888.jpg" data-full="assets/web/pn_41888.jpg" alt="Hitlerjugend pochoduje po Klatovské třídě v Plzni" loading="lazy"></div>
+        <figcaption><b>Hitlerjugend</b> na Klatovské třídě — s nimi se plzeňští kluci rvali ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="1" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41896.jpg" data-full="assets/web/pn_41896.jpg" alt="Plzeňské nádraží po náletu 20. prosince 1944" loading="lazy"></div>
+        <figcaption><b>Nádraží, 20. 12. 1944</b> po spojeneckém náletu ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="2" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41897.jpg" data-full="assets/web/pn_41897.jpg" alt="Zničené městské jatky po náletu 17. dubna 1945" loading="lazy"></div>
+        <figcaption><b>Jatky, 17. 4. 1945</b> po spojeneckém náletu ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41891.jpg" data-full="assets/web/pn_41891.jpg" alt="Poškozené domy na Klatovské třídě, 1945" loading="lazy"></div>
+        <figcaption><b>Klatovská třída, 1945</b> stopy války ve městě ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="1" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41893.jpg" data-full="assets/web/pn_41893.jpg" alt="Příjezd 16. obrněné divize do Plzně, Husova ulice" loading="lazy"></div>
+        <figcaption><b>Přijeli!</b> 16. obrněná divize v Husově ulici, 6. 5. 1945 ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="2" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41895.jpg" data-full="assets/web/pn_41895.jpg" alt="16. obrněná divize na náměstí Republiky u katedrály" loading="lazy"></div>
+        <figcaption><b>Náměstí Republiky</b> 16. obrněná divize u katedrály ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41885.jpg" data-full="assets/web/pn_41885.jpg" alt="Druhý prapor Rangers na plzeňském náměstí" loading="lazy"></div>
+        <figcaption><b>2. prapor Rangers</b> na plzeňském náměstí ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="1" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41887.jpg" data-full="assets/web/pn_41887.jpg" alt="Vojenská přehlídka s kapelou na náměstí, 1945" loading="lazy"></div>
+        <figcaption><b>Svoboda hraje</b> přehlídka na náměstí, 1945 ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="2" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41881.jpg" data-full="assets/web/pn_41881.jpg" alt="Generál Eisenhower na Borském letišti, 1945" loading="lazy"></div>
+        <figcaption><b>Gen. Eisenhower</b> na Borském letišti, 1945 ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41883.jpg" data-full="assets/web/pn_41883.jpg" alt="Borské letiště, 1945" loading="lazy"></div>
+        <figcaption><b>Borské letiště, 1945</b> ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="1" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41876.jpg" data-full="assets/web/pn_41876.jpg" alt="Americký tábor v Borském parku, 1945" loading="lazy"></div>
+        <figcaption><b>Americký tábor</b> v Borském parku, 1945 — sem chodil malý Pavel ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41882.jpg" data-full="assets/web/pn_41882.jpg" alt="Vojenská kuchyně v Borském parku, 1945" loading="lazy"></div>
+        <figcaption><b>Vojenská kuchyně</b> Borský park, 1945 ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="1" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41889.jpg" data-full="assets/web/pn_41889.jpg" alt="Vojenští zajatci Wehrmachtu u Litic, 1945" loading="lazy"></div>
+        <figcaption><b>Zajatci Wehrmachtu</b> u Litic, 1945 ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="2" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41903.jpg" data-full="assets/web/pn_41903.jpg" alt="Američtí vojáci hrají fotbal na hřišti SK Plzeň" loading="lazy"></div>
+        <figcaption><b>Američtí vojáci</b> na hřišti SK Plzeň ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41899.jpg" data-full="assets/web/pn_41899.jpg" alt="Američtí vojáci na hřišti Viktorie Plzeň" loading="lazy"></div>
+        <figcaption><b>Zápas s osvoboditeli</b> američtí vojáci na Viktorii Plzeň ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="1" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/vmail_letter.jpg" data-full="assets/web/vmail_letter.jpg" alt="V-mail dopis amerického vojáka z druhé světové války" loading="lazy"></div>
+        <figcaption><b>V-mail</b> dopis amerického vojáka — přesně takové obálky ležely v jámě u Borů ✦ NARA</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="2" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/vmail_poster.jpg" data-full="assets/web/vmail_poster.jpg" alt="Dobový americký plakát propagující V-mail" loading="lazy"></div>
+        <figcaption><b>„Be with him at every mail call"</b> dobový plakát americké polní pošty ✦ NARA</figcaption>
+      </figure>
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/patton.jpg" data-full="assets/web/patton.jpg" alt="Generál George S. Patton" loading="lazy"></div>
+        <figcaption><b>Gen. George S. Patton</b> velitel 3. armády, jejíž vojáci osvobodili Plzeň ✦ U.S. Army</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="album-group-title reveal">✦ Strážce paměti</h3>
+    <div class="album-grid">
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41878.jpg" data-full="assets/web/pn_41878.jpg" alt="Generál Antonín Liška zahajuje výstavu Osvobození Plzně americkou armádou, 6. května 1990" loading="lazy"></div>
+        <figcaption><b>První výstava, 6. 5. 1990</b> zahajuje ji gen. Antonín Liška od 311. perutě RAF ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="1" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41872.jpg" data-full="assets/web/pn_41872.jpg" alt="Pavel Hauzner v dobové uniformě s dalekohledem" loading="lazy"></div>
+        <figcaption><b>V uniformě</b> s dalekohledem a dobovou brašnou ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="2" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41873.jpg" data-full="assets/web/pn_41873.jpg" alt="Pavel Hauzner v dobové uniformě s helmou" loading="lazy"></div>
+        <figcaption><b>V uniformě</b> s helmou protiletecké ochrany ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41874.jpg" data-full="assets/web/pn_41874.jpg" alt="Pavel Hauzner v americké uniformě čte komiks Superman" loading="lazy"></div>
+        <figcaption><b>Superman</b> v americké uniformě s komiksem — jako kluci v pětačtyřicátém ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="1" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41875.jpg" data-full="assets/web/pn_41875.jpg" alt="Pavel Hauzner v americké uniformě s plechovkou sušených brambor" loading="lazy"></div>
+        <figcaption><b>Z proviantu US Army</b> s plechovkou sušených brambor ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="2" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41880.jpg" data-full="assets/web/pn_41880.jpg" alt="Pavel Hauzner v Borském parku po stopách americké armády, 2015" loading="lazy"></div>
+        <figcaption><b>Po stopách americké armády</b> Borský park, 2015 — tam, kde stával tábor ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pn_41879.jpg" data-full="assets/web/pn_41879.jpg" alt="Pavel Hauzner kráčí Borským parkem po stopách americké armády, 2015" loading="lazy"></div>
+        <figcaption><b>Borský park, 2015</b> krajina, kde to všechno začalo ✦ archiv Paměti národa</figcaption>
+      </figure>
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/vystava_radnice.jpg" data-full="assets/web/vystava_radnice.jpg" alt="Výstava americké válečné pošty v mázhauzu plzeňské radnice" loading="lazy"></div>
+        <figcaption><b>Výstava na radnici</b> americká válečná pošta v mázhauzu, 2021 ✦ Plzeňoviny</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="1" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pns_1393.jpg" data-full="assets/web/pns_1393.jpg" alt="Pavel Hauzner s vitrínou odznaků pro Příběhy našich sousedů" loading="lazy"></div>
+        <figcaption><b>Poslední rok</b> s vitrínkou památek pro Příběhy našich sousedů, 2022</figcaption>
+      </figure>
+      <figure class="album-item reveal" data-delay="2" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/pomnik.jpg" data-full="assets/web/pomnik.jpg" alt="Památník Díky, Ameriko! v Plzni" loading="lazy"></div>
+        <figcaption><b>Díky, Ameriko!</b> plzeňský památník osvobození, k němuž chodil každý květen ✦ Wikimedia</figcaption>
+      </figure>
+      <figure class="album-item reveal" tabindex="0" role="button" aria-label="Zvětšit fotografii">
+        <div class="img-wrap"><img src="assets/thumb/portrait_present.jpg" data-full="assets/web/portrait_present.jpg" alt="Portrét Pavla Hauznera z natáčení pro Paměť národa, 2017" loading="lazy"></div>
+        <figcaption><b>Pamětník</b> portrét z natáčení vzpomínek, 2017 ✦ archiv Paměti národa</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ VIDEO ============================ -->
+<section class="video-sec" id="video">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label reveal">Video</p>
+      <h2 class="sec-title reveal" data-delay="1">Poslechněte si <em>jeho hlas</em></h2>
+      <p class="reveal" data-delay="2">Pan Hauzner vyprávěl rád a uměl to — kamery i mikrofony ho vyhledávaly. Jeho hlas zachytil velký rozhovor pro spolek NEWSPHILA, tvář zase televizní spot k 70. výročí osvobození, ve kterém dostal hlavní roli. A školačky z 10. ZŠ o něm na sklonku jeho života natočily rozhlasovou reportáž pro <a href="https://plzen.rozhlas.cz/zaci-zakladnich-skol-z-plzne-dobran-stodu-a-chotesova-natocili-pozoruhodne-8855754" target="_blank" rel="noopener" style="color: var(--gold);">Český rozhlas Plzeň</a>.</p>
+    </div>
+
+    <h3 class="video-group-title reveal">✦ Velký rozhovor o polní poště</h3>
+    <div class="video-frame reveal" data-delay="1">
+      <div class="ratio">
+        <iframe src="https://www.youtube-nocookie.com/embed/VGfGHkPH_04" title="Rozhovor s Pavlem Hauznerem o náletech, protektorátu a americké polní poště (NEWSPHILA, 2021)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="video-meta reveal" data-delay="2">
+      <span>NEWSPHILA z.s. ✦ 20. 8. 2021 ✦ 1. část rozhovoru</span>
+      <a href="https://www.pametnaroda.cz/cs/hauzner-pavel-1936" target="_blank" rel="noopener">Celé vyprávění v archivu Paměti národa →</a>
+    </div>
+
+    <h3 class="video-group-title reveal">✦ Hlavní role ve spotu Slavností svobody</h3>
+    <p class="video-note reveal" data-delay="1">K 70. výročí osvobození v roce 2015 natočilo město Plzeň televizní spot, který vysílala Česká televize a doprovázela celostátní rozhlasová kampaň. Režisér Jakub Machala obsadil do hlavní role právě Pavla Hauznera — „místního pamětníka a filatelistu". Natáčelo se jediný den v plzeňské Malé ulici, dobové kostýmy a rekvizity dodal Klub vojenské historie.</p>
+    <div class="video-frame reveal" data-delay="1">
+      <div class="ratio">
+        <iframe src="https://www.youtube-nocookie.com/embed/nUap7jH_0RM" title="Spot Slavnosti svobody Plzeň 2015 s Pavlem Hauznerem v hlavní roli" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="video-meta reveal" data-delay="2">
+      <span>Město Plzeň ✦ Slavnosti svobody 2015 ✦ režie Jakub Machala</span>
+      <a href="https://www.e15.cz/byznys/ostatni/kampan-laka-na-plzenske-slavnosti-svobody-1184375" target="_blank" rel="noopener">O kampani na e15.cz →</a>
+    </div>
+
+    <h3 class="video-group-title reveal">✦ Kapitoly vyprávění — nahrávky Paměti národa</h3>
+    <p class="video-note reveal" data-delay="1">Paměť národa s panem Hauznerem natočila přes čtyři hodiny vzpomínek (2013 a 2017). Šest krátkých kapitol si můžete poslechnout přímo tady — stačí kliknout.</p>
+    <div class="chapters-player reveal" data-delay="1">
+      <div class="chap" data-src="assets/audio/clip_18760.mp3" tabindex="0" role="button" aria-label="Přehrát: Potyčka s Hitlerjugend">
+        <span class="chap-btn" aria-hidden="true">▶</span>
+        <span class="chap-no">01</span>
+        <span class="chap-title">Potyčka s Hitlerjugend</span>
+        <span class="chap-dur">01:27</span>
+        <div class="chap-bar" aria-hidden="true"><div class="chap-progress"></div></div>
+      </div>
+      <div class="chap" data-src="assets/audio/clip_18761.mp3" tabindex="0" role="button" aria-label="Přehrát: Zážitky z války">
+        <span class="chap-btn" aria-hidden="true">▶</span>
+        <span class="chap-no">02</span>
+        <span class="chap-title">Zážitky z války</span>
+        <span class="chap-dur">01:30</span>
+        <div class="chap-bar" aria-hidden="true"><div class="chap-progress"></div></div>
+      </div>
+      <div class="chap" data-src="assets/audio/clip_18762.mp3" tabindex="0" role="button" aria-label="Přehrát: Směnný obchod">
+        <span class="chap-btn" aria-hidden="true">▶</span>
+        <span class="chap-no">03</span>
+        <span class="chap-title">Směnný obchod — cigarety a alkohol jako platidlo</span>
+        <span class="chap-dur">01:47</span>
+        <div class="chap-bar" aria-hidden="true"><div class="chap-progress"></div></div>
+      </div>
+      <div class="chap" data-src="assets/audio/clip_11035.mp3" tabindex="0" role="button" aria-label="Přehrát: Zvyk je železná košile">
+        <span class="chap-btn" aria-hidden="true">▶</span>
+        <span class="chap-no">04</span>
+        <span class="chap-title">Zvyk je železná košile</span>
+        <span class="chap-dur">01:36</span>
+        <div class="chap-bar" aria-hidden="true"><div class="chap-progress"></div></div>
+      </div>
+      <div class="chap" data-src="assets/audio/clip_11036.mp3" tabindex="0" role="button" aria-label="Přehrát: Rasová segregace v US Army">
+        <span class="chap-btn" aria-hidden="true">▶</span>
+        <span class="chap-no">05</span>
+        <span class="chap-title">Rasová segregace v US Army</span>
+        <span class="chap-dur">01:04</span>
+        <div class="chap-bar" aria-hidden="true"><div class="chap-progress"></div></div>
+      </div>
+      <div class="chap" data-src="assets/audio/clip_11037.mp3" tabindex="0" role="button" aria-label="Přehrát: Americký nálet a lahev slivovice">
+        <span class="chap-btn" aria-hidden="true">▶</span>
+        <span class="chap-no">06</span>
+        <span class="chap-title">Americký nálet a lahev slivovice</span>
+        <span class="chap-dur">02:16</span>
+        <div class="chap-bar" aria-hidden="true"><div class="chap-progress"></div></div>
+      </div>
+    </div>
+    <div class="video-meta reveal" data-delay="2">
+      <span>Nahráno 9. 10. 2013 a 1. 3. 2017 ✦ Plzeň</span>
+      <a href="https://www.pametnaroda.cz/cs/hauzner-pavel-1936" target="_blank" rel="noopener">Celý profil v archivu Paměti národa →</a>
+    </div>
+    <audio id="chapAudio" preload="none"></audio>
+  </div>
+</section>
+
+<!-- ============================ SBÍRKA ============================ -->
+<section class="collection" id="sbirka">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label reveal">Sběratelské dílo</p>
+      <h2 class="sec-title reveal" data-delay="1">Sbírka, která <em>svědčí</em></h2>
+      <p class="reveal" data-delay="2">Z útržků papíru vyhozených do jámy vyrostla jedna z nejpozoruhodnějších soukromých sbírek dokumentujících americkou přítomnost v západních Čechách roku 1945.</p>
+    </div>
+
+    <div class="stamp-grid">
+      <div class="stamp-card reveal">
+        <div class="stamp-card-inner">
+          <div class="stamp-ico" aria-hidden="true">
+            <svg viewBox="0 0 54 54"><rect x="4" y="12" width="46" height="32" rx="2" fill="none" stroke="#a83c2e" stroke-width="2.5"/><path d="M4 14 L27 32 L50 14" fill="none" stroke="#a83c2e" stroke-width="2.5"/></svg>
+          </div>
+          <h3>Americká polní pošta</h3>
+          <p>Unikátní soubor obálek, dopisů a razítek polních pošt jednotek US Army, které v květnu 1945 osvobodily Plzeň a západní Čechy. Jádro celé sbírky — začalo obálkami z odpadní jámy u Borů.</p>
+          <p class="denom">A.P.O. ✦ V-MAIL ✦ 1944–45</p>
+        </div>
+      </div>
+
+      <div class="stamp-card reveal" data-delay="1">
+        <div class="stamp-card-inner">
+          <div class="stamp-ico" aria-hidden="true">
+            <svg viewBox="0 0 54 54"><rect x="6" y="6" width="42" height="42" fill="none" stroke="#2f5378" stroke-width="2.5"/><g fill="#2f5378"><circle cx="18" cy="18" r="2"/><circle cx="27" cy="18" r="2"/><circle cx="36" cy="18" r="2"/><circle cx="18" cy="27" r="2"/><circle cx="36" cy="27" r="2"/><circle cx="18" cy="36" r="2"/><circle cx="27" cy="36" r="2"/><circle cx="36" cy="36" r="2"/></g></svg>
+          </div>
+          <h3>Perfiny</h3>
+          <p>Známky s firemní perforací — drobné dírkované iniciály, jimiž si firmy chránily poštovné. Obor pro znalce s lupou a nekonečnou trpělivostí; pan Hauzner patřil k jeho respektovaným odborníkům.</p>
+          <p class="denom">Firemní perforace ✦ specializace</p>
+        </div>
+      </div>
+
+      <div class="stamp-card reveal" data-delay="2">
+        <div class="stamp-card-inner">
+          <div class="stamp-ico" aria-hidden="true">
+            <svg viewBox="0 0 54 54"><g fill="#ab8342"><path d="M6 32 L27 22 L48 32 L27 28 Z"/><path d="M24 12 L30 12 L28.5 30 L25.5 30 Z"/><path d="M21 40 L33 40 L27 31 Z"/></g><path d="M8 46 Q27 40 46 46" fill="none" stroke="#a83c2e" stroke-width="1.6" stroke-dasharray="3 3"/></svg>
+          </div>
+          <h3>Letecké známky</h3>
+          <p>Známky s letadly — první láska devítiletého kluka z Plzně. Barevné čtverečky, kvůli kterým to všechno začalo a které sbírce daly křídla na celých sedmdesát let.</p>
+          <p class="denom">Air mail ✦ od roku 1945</p>
+        </div>
+      </div>
+
+      <div class="stamp-card reveal" data-delay="3">
+        <div class="stamp-card-inner">
+          <div class="stamp-ico" aria-hidden="true">
+            <svg viewBox="0 0 54 54"><rect x="10" y="6" width="34" height="42" fill="none" stroke="#22303f" stroke-width="2.5"/><line x1="16" y1="16" x2="38" y2="16" stroke="#22303f" stroke-width="2"/><line x1="16" y1="24" x2="38" y2="24" stroke="#22303f" stroke-width="2"/><line x1="16" y1="32" x2="30" y2="32" stroke="#22303f" stroke-width="2"/><circle cx="36" cy="38" r="7" fill="none" stroke="#a83c2e" stroke-width="2"/></svg>
+          </div>
+          <h3>Dokumenty osvobození</h3>
+          <p>Fotografie, tiskoviny a dokumenty spojené s osvobozením západních Čech — materiály, které za totality opatroval v skrytu a po roce 1989 s nimi objížděl výstavy, školy a přednáškové sály.</p>
+          <p class="denom">Plzeň ✦ květen 1945</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="awards-title reveal">✦ Výstavní úspěchy a odborné dílo</h3>
+    <div class="awards reveal" data-delay="1">
+      <div class="award-row">
+        <span class="award-tag">PRAGA 2008</span>
+        <p>Na Světové výstavě poštovních známek <strong>PRAGA 2008</strong> získal <strong>pozlacenou medaili (vermeil)</strong> za jednorámový exponát <em>Eilnachrichtendienst der Deutschen Reichspost</em> — o dopravě spěšných zpráv říšské pošty a bezplatných dopisnicích „Jsem naživu", posílaných bezprostředně po náletech.</p>
+      </div>
+      <div class="award-row">
+        <span class="award-tag">USA ✦ svět</span>
+        <p>Jeho exponát <em>U.S. Army Post Offices in Czechoslovakia 1945</em> — tři rámy polní pošty doplněné nášivkami amerických jednotek na našem území — byl hojně vystavován v zahraničí, především ve Spojených státech. Oba exponáty jsou dodnes k vidění na virtuální výstavě Exponet.</p>
+      </div>
+      <div class="award-row">
+        <span class="award-tag">Bangkok</span>
+        <p>Podle Paměti národa získal <strong>několik mezinárodních ocenění</strong> a pravidelně vystavoval i v zahraničí — naposledy v Bangkoku.</p>
+      </div>
+      <div class="award-row">
+        <span class="award-tag">Merkur revue</span>
+        <p>Odborný tisk jeho práci sledoval po desetiletí: časopis zaznamenal ocenění jeho exponátů (2002, 2005), exponát poštovní historie <em>„SFSR — SSSR 1921"</em>, odborné články z let 2004–2012 — a ještě v roce 2019 jeho exponát o spěšných zprávách mezi účastníky mezinárodní filatelistické výstavy. V pražském Klubu filatelistů 00-15 proslovil pět přednášek — od maltézských nemocničních vlaků první světové války po spěšné zprávy říšské pošty.</p>
+      </div>
+      <div class="award-row">
+        <span class="award-tag">ABC kolků ✦ 2018</span>
+        <p>S Miroslavem Jeníkem je spoluautorem publikace <em>ABC kolků: kam erár nemůže, nalepí kolek!</em> (2018) o historii a druzích kolků. Národní knihovna ČR ho vede v národních autoritách jako <strong>„sběratele a soudního znalce v oboru filatelie"</strong> — jeho jméno tak zůstává trvale zapsáno v českém knihovním systému.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ KOMIKS ============================ -->
+<section class="comic" id="komiks">
+  <div class="wrap">
+    <div class="comic-grid">
+      <div>
+        <div class="sec-head" style="margin-bottom: 34px;">
+          <p class="sec-label reveal">Komiks</p>
+          <h2 class="sec-title reveal" data-delay="1">Sběratel — <em>příběh v bublinách</em></h2>
+        </div>
+        <p class="reveal" data-delay="1">K 75. výročí osvobození vydala Paměť národa komiksovou knihu <strong><em>Vyvalte sudy!</em></strong> (2020) — jedenáct skutečných příběhů z Plzně a západních Čech, které podle svědectví pamětníků výtvarně převyprávěli studenti Fakulty designu a umění Ladislava Sutnara ZČU. Název odkazuje na sudy piva, kterými Plzeňané vítali osvoboditele.</p>
+        <p class="reveal" data-delay="2">Jedním z jedenácti příběhů je <strong>„Sběratel"</strong> — příběh Pavla Hauznera. Scénář napsala <strong>Kristýna Plíhalová</strong>, nakreslila ho <strong>Katsiaryna Karolik</strong>, která se s panem Hauznerem osobně setkala a vyslechla si jeho vyprávění. Na deseti stranách ožívá klukovská Plzeň: rvačky s Hitlerjugend, úprk do krytu, příjezd Američanů do Borského parku — a ta chvíle, kdy mezi vyhozenými obálkami objevil známky s letadly.</p>
+        <p class="reveal" data-delay="3">Komiks vyšel i anglicky jako <em>The Collector</em> (překlad Rick Pinard) a celý si ho můžete prolistovat online na Google Arts &amp; Culture.</p>
+        <div class="comic-links reveal" data-delay="3">
+          <a class="comic-btn" href="https://artsandculture.google.com/story/HQXhl86wtibrLA" target="_blank" rel="noopener">Prolistovat komiks online →</a>
+          <a class="comic-btn comic-btn--ghost" href="https://ct24.ceskatelevize.cz/clanek/kultura/vyvalte-sudy-o-konci-valky-v-zapadnich-cechach-vypravi-komiks-50048" target="_blank" rel="noopener">O knize na ČT24 →</a>
+        </div>
+      </div>
+      <div class="comic-visual reveal" data-delay="2" aria-hidden="true">
+        <div class="comic-panel comic-panel--1">
+          <span class="panel-label">PLZEŇ, KVĚTEN 1945</span>
+          <div class="panel-art">
+            <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+              <rect width="200" height="130" fill="#ece2cc"/>
+              <path d="M0 105 L200 105 L200 130 L0 130 Z" fill="#c8bfa8"/>
+              <g fill="#22303f" opacity=".85">
+                <path d="M30 105 L38 78 L46 105 Z"/>
+                <path d="M52 105 L60 70 L68 105 Z"/>
+                <path d="M74 105 L82 82 L90 105 Z"/>
+              </g>
+              <g fill="#2f5378">
+                <path d="M120 88 L150 74 L180 88 L150 83 Z"/>
+                <path d="M147 62 L153 62 L151 85 L149 85 Z"/>
+              </g>
+              <circle cx="160" cy="30" r="14" fill="#ab8342" opacity=".8"/>
+            </svg>
+          </div>
+        </div>
+        <div class="comic-bubble">
+          <p>„Fascinovalo nás, že na těch dopisech jsou nalepené známky s těmi samými letadly, která nám létala nad hlavou."</p>
+          <span class="bubble-src">— Pavel Hauzner, Sběratel (Vyvalte sudy!, 2020)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>SBĚRATEL <b>✦</b> ZNALEC <b>✦</b> PAMĚTNÍK <b>✦</b> VYPRAVĚČ <b>✦</b> A.P.O. <b>✦</b> V-MAIL <b>✦</b> PERFINY <b>✦</b> POLNÍ POŠTA <b>✦</b> PLZEŇ <b>✦</b>&nbsp;</span>
+    <span>SBĚRATEL <b>✦</b> ZNALEC <b>✦</b> PAMĚTNÍK <b>✦</b> VYPRAVĚČ <b>✦</b> A.P.O. <b>✦</b> V-MAIL <b>✦</b> PERFINY <b>✦</b> POLNÍ POŠTA <b>✦</b> PLZEŇ <b>✦</b>&nbsp;</span>
+    <span>SBĚRATEL <b>✦</b> ZNALEC <b>✦</b> PAMĚTNÍK <b>✦</b> VYPRAVĚČ <b>✦</b> A.P.O. <b>✦</b> V-MAIL <b>✦</b> PERFINY <b>✦</b> POLNÍ POŠTA <b>✦</b> PLZEŇ <b>✦</b>&nbsp;</span>
+    <span>SBĚRATEL <b>✦</b> ZNALEC <b>✦</b> PAMĚTNÍK <b>✦</b> VYPRAVĚČ <b>✦</b> A.P.O. <b>✦</b> V-MAIL <b>✦</b> PERFINY <b>✦</b> POLNÍ POŠTA <b>✦</b> PLZEŇ <b>✦</b>&nbsp;</span>
+    <span>SBĚRATEL <b>✦</b> ZNALEC <b>✦</b> PAMĚTNÍK <b>✦</b> VYPRAVĚČ <b>✦</b> A.P.O. <b>✦</b> V-MAIL <b>✦</b> PERFINY <b>✦</b> POLNÍ POŠTA <b>✦</b> PLZEŇ <b>✦</b>&nbsp;</span>
+    <span>SBĚRATEL <b>✦</b> ZNALEC <b>✦</b> PAMĚTNÍK <b>✦</b> VYPRAVĚČ <b>✦</b> A.P.O. <b>✦</b> V-MAIL <b>✦</b> PERFINY <b>✦</b> POLNÍ POŠTA <b>✦</b> PLZEŇ <b>✦</b>&nbsp;</span>
+    <span>SBĚRATEL <b>✦</b> ZNALEC <b>✦</b> PAMĚTNÍK <b>✦</b> VYPRAVĚČ <b>✦</b> A.P.O. <b>✦</b> V-MAIL <b>✦</b> PERFINY <b>✦</b> POLNÍ POŠTA <b>✦</b> PLZEŇ <b>✦</b>&nbsp;</span>
+    <span>SBĚRATEL <b>✦</b> ZNALEC <b>✦</b> PAMĚTNÍK <b>✦</b> VYPRAVĚČ <b>✦</b> A.P.O. <b>✦</b> V-MAIL <b>✦</b> PERFINY <b>✦</b> POLNÍ POŠTA <b>✦</b> PLZEŇ <b>✦</b>&nbsp;</span>
+  </div>
+</div>
+
+<!-- ============================ ODKAZ ============================ -->
+<section class="legacy" id="odkaz">
+  <div class="bg-deco deco-avion" data-fx="slide" data-amount="160" aria-hidden="true">
+    <svg viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+      <text x="10" y="115">PAR AVION</text>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div>
+      <div class="sec-head" style="margin-bottom: 34px;">
+        <p class="sec-label reveal">Odkaz</p>
+        <h2 class="sec-title reveal" data-delay="1">Sbíral, aby se <em>nezapomnělo</em></h2>
+      </div>
+      <p class="reveal" data-delay="1">Filatelie pro Pavla Hauznera nikdy nebyla jen o známkách. Každá obálka polní pošty byla dopisem konkrétního vojáka, který došel až do Plzně — a každé razítko datem, které se komunistický režim čtyřicet let snažil přepsat.</p>
+      <p class="reveal" data-delay="2"><strong>Jeho sbírka byla tichou formou odporu.</strong> Když se o americkém osvobození Plzně nesmělo mluvit, schraňoval důkazy. Když se konečně mluvit smělo, stály připravené — a on je ukazoval všem: na radnici, ve školách, na přednáškách.</p>
+      <p class="reveal" data-delay="3">Jeho vzpomínky dnes opatruje Paměť národa, jeho příběh vyprávějí děti v projektu Příběhy našich sousedů a čtenáři komiksu <em>Vyvalte sudy!</em> Známky z odpadní jámy doputovaly dál, než si kdy jejich odesílatelé dokázali představit.</p>
+    </div>
+
+    <div class="env-visual reveal" data-delay="2">
+      <div class="envelope">
+        <svg class="env-mark" viewBox="0 0 108 108" aria-hidden="true">
+          <circle cx="54" cy="54" r="48" stroke-width="1.5"/>
+          <text x="54" y="44" text-anchor="middle">PLZEŇ 1</text>
+          <text x="54" y="62" text-anchor="middle">6.V.45</text>
+        </svg>
+        <svg class="env-stamp" viewBox="0 0 120 150" aria-hidden="true">
+          <g mask="url(#perf1)">
+            <rect width="120" height="150" fill="#faf5e9"/>
+            <rect x="10" y="10" width="100" height="130" fill="none" stroke="#2f5378" stroke-width="2"/>
+            <g fill="#2f5378">
+              <path d="M25 80 L60 62 L95 80 L60 74 Z"/>
+              <path d="M56 50 L64 50 L62 78 L58 78 Z"/>
+              <path d="M52 92 L68 92 L60 80 Z"/>
+            </g>
+            <text x="60" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#2f5378">U.S. AIR MAIL</text>
+            <text x="60" y="126" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#a83c2e">6¢</text>
+          </g>
+        </svg>
+        <div class="addr">
+          <b>Panu Pavlu Hauznerovi</b><br>
+          sběrateli a strážci paměti<br>
+          Dvořákova 38 — Plzeň<br>
+          <b>Československo / Česká republika</b><br>
+          <span style="color: var(--red);">✦ s vděčností ✦</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EPILOG ============================ -->
+<section class="epilog" id="epilog">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label reveal">Epilog</p>
+      <h2 class="sec-title reveal" data-delay="1">Poslední <em>razítko</em></h2>
+    </div>
+    <div class="epilog-grid">
+      <div class="epilog-text">
+        <p class="reveal" data-delay="1">Ještě na podzim 2022 vyprávěl svůj příběh dvěma školačkám z 10. základní školy — rozhlasovou reportáž, kterou o něm natočily, odvysílal Český rozhlas Plzeň 12. prosince 2022. <strong>O tři dny později, 15. prosince, Pavel Hauzner náhle zemřel.</strong> Svoje vzpomínky tak předával doslova do posledních dnů.</p>
+        <blockquote class="reveal" data-delay="2">
+          „V Pavlu Hauznerovi ztrácí česká filatelie jedinečného odborníka a dobrého člověka. Čest jeho památce."
+          <footer>— Klub filatelistů 00-15 Praha, prosinec 2022</footer>
+        </blockquote>
+        <p class="reveal" data-delay="3">Rodina a přátelé se s ním rozloučili 27. prosince 2022 u rodinného hrobu na hřbitově v Plzni-Bolevci. Na parte si přál prostá slova: <em>„Neplačte, že jsem odešel, ten klid a mír si přeji, jen v srdcích věčnou vzpomínku si na mne zachovejte."</em></p>
+      </div>
+      <div class="epilog-visuals reveal" data-delay="2">
+        <figure class="album-item" tabindex="0" role="button" aria-label="Zvětšit dokument">
+          <div class="img-wrap"><img src="assets/thumb/hauzner_kf0015.jpg" data-full="assets/web/hauzner_kf0015.jpg" alt="Pavel Hauzner — portrét z nekrologu Klubu filatelistů 00-15 Praha" loading="lazy" style="aspect-ratio: 3 / 4; object-fit: cover;"></div>
+          <figcaption><b>Rozloučení klubu</b> portrét z nekrologu KF 00-15 Praha</figcaption>
+        </figure>
+        <figure class="album-item" tabindex="0" role="button" aria-label="Zvětšit dokument">
+          <div class="img-wrap"><img src="assets/thumb/smutecni_oznameni.jpg" data-full="assets/web/smutecni_oznameni.jpg" alt="Smuteční oznámení Pavla Hauznera" loading="lazy" style="aspect-ratio: 3 / 4; object-fit: cover;"></div>
+          <figcaption><b>Parte</b> „Neplačte, že jsem odešel…"</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PRAMENY ============================ -->
+<section class="sources" id="prameny">
+  <div class="bg-deco deco-waves deco-waves--sources" aria-hidden="true">
+    <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+        <path class="draw-path" d="M0 30 Q 37 0 75 30 T 150 30 T 225 30 T 300 30 T 375 30 T 450 30 T 525 30 T 600 30"/>
+        <path class="draw-path" d="M0 85 Q 37 55 75 85 T 150 85 T 225 85 T 300 85 T 375 85 T 450 85 T 525 85 T 600 85"/>
+        <path class="draw-path" d="M0 140 Q 37 110 75 140 T 150 140 T 225 140 T 300 140 T 375 140 T 450 140 T 525 140 T 600 140"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-label reveal">Prameny</p>
+      <h2 class="sec-title reveal" data-delay="1">Kde příběh <em>pokračuje</em></h2>
+    </div>
+    <div class="source-list">
+      <a class="source-card reveal" href="https://www.pametnaroda.cz/cs/hauzner-pavel-1936" target="_blank" rel="noopener">
+        <p class="src-tag">Archiv vzpomínek</p>
+        <h3>Paměť národa</h3>
+        <p>Kompletní nahrávka a zpracovaný životní příběh Pavla Hauznera v největší sbírce vzpomínek pamětníků v Evropě.</p>
+        <span class="go">pametnaroda.cz →</span>
+      </a>
+      <a class="source-card reveal" data-delay="1" href="https://www.pametnaroda.cz/cs/osvobozeni-zapadnich-cech-americkou-armadou-v-roce-1945" target="_blank" rel="noopener">
+        <p class="src-tag">Dokumentační projekt</p>
+        <h3>Osvobození západních Čech</h3>
+        <p>Projekt, v jehož rámci vzniklo v roce 2013 svědectví pana Hauznera — vzpomínky Čechů i amerických veteránů na květen 1945.</p>
+        <span class="go">pametnaroda.cz →</span>
+      </a>
+      <a class="source-card reveal" data-delay="2" href="https://www.pribehynasichsousedu.cz/" target="_blank" rel="noopener">
+        <p class="src-tag">Vzdělávací projekt</p>
+        <h3>Příběhy našich sousedů</h3>
+        <p>Školáci z Plzně zpracovali vyprávění pana Hauznera v projektu, který propojuje pamětníky s nejmladší generací.</p>
+        <span class="go">pribehynasichsousedu.cz →</span>
+      </a>
+      <a class="source-card reveal" href="https://newsphila.blogspot.com/2021/08/cesko-o-spojeneckych-naletech.html" target="_blank" rel="noopener">
+        <p class="src-tag">Videorozhovor</p>
+        <h3>NEWSPHILA</h3>
+        <p>Rozhovor se znalcem a poštovním historikem Pavlem Hauznerem o náletech, protektorátu a americké polní poště.</p>
+        <span class="go">newsphila.blogspot.com →</span>
+      </a>
+      <a class="source-card reveal" data-delay="1" href="https://ct24.ceskatelevize.cz/clanek/kultura/vyvalte-sudy-o-konci-valky-v-zapadnich-cechach-vypravi-komiks-50048" target="_blank" rel="noopener">
+        <p class="src-tag">Komiks ✦ 2020</p>
+        <h3>Vyvalte sudy!</h3>
+        <p>Komiksová kniha o konci války v západních Čechách podle svědectví z Paměti národa, ilustrovaná studenty Sutnarky.</p>
+        <span class="go">ct24.ceskatelevize.cz →</span>
+      </a>
+      <a class="source-card reveal" data-delay="2" href="https://artsandculture.google.com/story/HQXhl86wtibrLA" target="_blank" rel="noopener">
+        <p class="src-tag">Komiks online</p>
+        <h3>The Collector ✦ Sběratel</h3>
+        <p>Jeho komiksový příběh od Katsiaryny Karolik k prolistování na Google Arts &amp; Culture — deset stran o klukovi, známkách a svobodě.</p>
+        <span class="go">artsandculture.google.com →</span>
+      </a>
+      <a class="source-card reveal" href="http://www.japhila.cz/hof/0431/index0431a.htm" target="_blank" rel="noopener">
+        <p class="src-tag">Virtuální výstava</p>
+        <h3>Exponet</h3>
+        <p>Jeho exponáty U.S. Army Post Offices in Czechoslovakia 1945 a Eilnachrichtendienst der Deutschen Reichspost (vermeil, PRAGA 2008) k prohlédnutí online.</p>
+        <span class="go">japhila.cz / exponet →</span>
+      </a>
+      <a class="source-card reveal" data-delay="1" href="https://www.knihovny.cz/Record/auth.AUT10-000986571" target="_blank" rel="noopener">
+        <p class="src-tag">Národní autority</p>
+        <h3>Národní knihovna ČR</h3>
+        <p>Autoritní záznam „Pavel Hauzner, 1936–" — sběratel a soudní znalec v oboru filatelie, spoluautor knihy ABC kolků (2018).</p>
+        <span class="go">knihovny.cz →</span>
+      </a>
+      <a class="source-card reveal" href="https://plzen.rozhlas.cz/zaci-zakladnich-skol-z-plzne-dobran-stodu-a-chotesova-natocili-pozoruhodne-8855754" target="_blank" rel="noopener">
+        <p class="src-tag">Rozhlasová reportáž</p>
+        <h3>Český rozhlas Plzeň</h3>
+        <p>Reportáž, kterou o panu Hauznerovi natočily školačky z 10. ZŠ Plzeň — odvysílána tři dny před jeho úmrtím.</p>
+        <span class="go">plzen.rozhlas.cz →</span>
+      </a>
+      <a class="source-card reveal" data-delay="1" href="https://www.kf0015.cz/odesel-pavel-hauzner/" target="_blank" rel="noopener">
+        <p class="src-tag">Nekrolog</p>
+        <h3>Klub filatelistů 00-15</h3>
+        <p>Rozloučení pražského klubu, kde pan Hauzner proslovil pět přednášek: „Česká filatelie ztrácí jedinečného odborníka."</p>
+        <span class="go">kf0015.cz →</span>
+      </a>
+      <a class="source-card reveal" data-delay="2" href="https://www.youtube.com/watch?v=nUap7jH_0RM" target="_blank" rel="noopener">
+        <p class="src-tag">TV spot ✦ 2015</p>
+        <h3>Město Plzeň</h3>
+        <p>Oficiální spot Slavností svobody 2015 s panem Hauznerem v hlavní roli na kanálu města Plzně.</p>
+        <span class="go">youtube.com →</span>
+      </a>
+      <a class="source-card reveal" href="https://www.knihovny.cz/Record/vkol.SVK01-001233110" target="_blank" rel="noopener">
+        <p class="src-tag">Kniha ✦ 2018</p>
+        <h3>ABC kolků</h3>
+        <p>Publikace „Kam erár nemůže, nalepí kolek!", jejímž je spoluautorem — v katalozích českých knihoven.</p>
+        <span class="go">knihovny.cz →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PATIČKA ============================ -->
+<footer class="site-footer">
+  <p class="memorial">„Sbírat znamená pamatovat si —<br>a pamatovat si znamená nedovolit, aby se lhalo."</p>
+  <p class="years">✦ 22. 1. 1936 — 15. 12. 2022 ✦</p>
+  <p class="colophon">
+    Památce Pavla Hauznera · sestaveno s láskou a úctou · Plzeň MMXXVI<br>
+    © Vendula Holubová &amp; Jaroslav Holub · <a class="footer-mail" href="mailto:holubjaroslav85@gmail.com">kontakt</a><br>
+    <span class="colophon-credits">Fotografie a nahrávky: rodinný archiv ✦ Paměť národa ✦ NARA ✦ U.S. Army ✦ Wikimedia Commons (O. Koníček, CC BY-SA)</span>
+  </p>
+</footer>
+
+<!-- ============================ LIGHTBOX ============================ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zvětšená fotografie">
+  <button class="close-btn" id="lbClose">Zavřít ✕</button>
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<script>
+/* ============================================================
+   Animace: reveal, časová osa, parallax, nav, lightbox
+   ============================================================ */
+(function () {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- nav pozadí po scrollu ---- */
+  const nav = document.getElementById("nav");
+  const onScrollNav = () => nav.classList.toggle("scrolled", window.scrollY > 40);
+  window.addEventListener("scroll", onScrollNav, { passive: true });
+  onScrollNav();
+
+  /* ---- reveal prvků ---- */
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal, .tl-item").forEach((el) => io.observe(el));
+
+  /* ---- progres čáry časové osy ---- */
+  const tl = document.querySelector(".timeline-wrap");
+  const progress = document.getElementById("tlProgress");
+  if (tl && progress) {
+    const updateTl = () => {
+      const r = tl.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const total = r.height;
+      const passed = Math.min(Math.max(vh * 0.6 - r.top, 0), total);
+      progress.style.transform = "scaleY(" + (passed / total).toFixed(4) + ")";
+    };
+    window.addEventListener("scroll", updateTl, { passive: true });
+    window.addEventListener("resize", updateTl);
+    updateTl();
+  }
+
+  /* ---- jemný parallax známek v heru + hloubka ostrosti při scrollu ---- */
+  const progressBar = document.getElementById("progressBar");
+  if (!reduced) {
+    const layers = document.querySelectorAll("[data-parallax]");
+    const heroInner = document.querySelector(".hero-inner");
+    const heroEl = document.querySelector(".hero");
+    let ticking = false;
+    const updatePar = () => {
+      const y = window.scrollY;
+      layers.forEach((el) => {
+        const f = parseFloat(el.dataset.parallax || "0");
+        el.style.transform = "translateY(" + (y * f * -1).toFixed(1) + "px) rotate(" + (el.classList.contains("float-stamp--1") ? -9 : el.classList.contains("float-stamp--2") ? 7 : 4) + "deg)";
+      });
+      /* hero se při odchodu rozostří a odpluje — kinematografická hloubka */
+      if (heroInner && heroEl) {
+        const h = heroEl.offsetHeight || 1;
+        const p = Math.min(y / (h * 0.85), 1);
+        heroInner.style.filter = "blur(" + (p * 7).toFixed(2) + "px)";
+        heroInner.style.opacity = (1 - p * 0.55).toFixed(3);
+        heroInner.style.transform = "translateY(" + (y * 0.16).toFixed(1) + "px) scale(" + (1 - p * 0.04).toFixed(4) + ")";
+      }
+      if (progressBar) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.transform = "scaleX(" + (max > 0 ? y / max : 0).toFixed(4) + ")";
+      }
+      ticking = false;
+    };
+    /* ---- filatelistické dekorace na pozadí (scroll-driven) ---- */
+    const decos = Array.from(document.querySelectorAll(".bg-deco")).map((el) => {
+      const d = { el, fx: el.dataset.fx || "", amt: parseFloat(el.dataset.amount || "60"), draws: [] };
+      el.querySelectorAll(".draw-path").forEach((pth) => {
+        const L = pth.getTotalLength();
+        pth.style.strokeDasharray = L;
+        pth.style.strokeDashoffset = L;
+        d.draws.push({ pth, L });
+      });
+      if (d.fx === "route") {
+        d.path = el.querySelector(".route-path");
+        d.plane = el.querySelector(".route-plane");
+        d.len = d.path ? d.path.getTotalLength() : 0;
+      }
+      return d;
+    });
+    const decoTick = () => {
+      const vh = window.innerHeight;
+      decos.forEach((d) => {
+        const r = d.el.parentElement.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > vh + 80) return;
+        const p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);
+        if (d.fx === "rotate") d.el.style.transform = "rotate(" + (p * d.amt).toFixed(2) + "deg)";
+        else if (d.fx === "drift") d.el.style.transform = "translateY(" + ((p - .5) * -d.amt).toFixed(1) + "px) rotate(" + ((p - .5) * 16).toFixed(2) + "deg)";
+        else if (d.fx === "slide") d.el.style.transform = "translateX(" + ((p - .5) * d.amt).toFixed(1) + "px)";
+        d.draws.forEach(({ pth, L }) => {
+          pth.style.strokeDashoffset = (L * (1 - Math.min(p * 1.7, 1))).toFixed(1);
+        });
+        if (d.fx === "route" && d.path && d.plane && d.len) {
+          const t = Math.min(p * 1.2, 1) * d.len;
+          const pt = d.path.getPointAtLength(t);
+          const pt2 = d.path.getPointAtLength(Math.min(t + 3, d.len));
+          const ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI;
+          d.plane.setAttribute("transform", "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ") rotate(" + ang.toFixed(1) + ")");
+        }
+      });
+    };
+    /* ---- cesta dopisu: jeden prvek putující celým scrollem ---- */
+    const journey = document.getElementById("journey");
+    const CONTENT_W = 1240;
+    const route = document.getElementById("journeyRoute");
+    const routeLine = route ? route.querySelector(".route-line") : null;
+    const routePlane = route ? route.querySelector(".route-plane-el") : null;
+    const routePlaneSvg = routePlane ? routePlane.querySelector("svg") : null;
+    const waypoints = route ? Array.from(route.querySelectorAll(".wp")).map((el) => ({ el, top: parseFloat(el.style.top) })) : [];
+    const darkSections = [".video-sec", ".collection", ".site-footer"].map((sel) => document.querySelector(sel)).filter(Boolean);
+    let lastScrollY = window.scrollY, planeDir = 1;
+    const jLayout = () => {
+      const gutter = (window.innerWidth - CONTENT_W) / 2;
+      if (journey) {
+        if (gutter < 120) { journey.style.display = "none"; }
+        else {
+          journey.style.display = "";
+          const w = Math.max(130, Math.min(290, gutter - 34));
+          journey.style.width = w + "px";
+          journey.style.left = Math.max(10, (gutter - w) / 2) + "px";
+        }
+      }
+      if (route) {
+        if (gutter < 120) { route.style.display = "none"; }
+        else {
+          route.style.display = "";
+          route.style.right = Math.max(10, (gutter - 90) / 2) + "px";
+        }
+      }
+    };
+    jLayout();
+    window.addEventListener("resize", jLayout);
+    const journeyTick = () => {
+      if (!journey || journey.style.display === "none") return;
+      const vh = window.innerHeight;
+      const y0 = window.scrollY;
+      const max = Math.max(document.documentElement.scrollHeight - vh, 1);
+      const p = Math.min(y0 / max, 1);
+      /* objeví se až po heru, u patičky zůstává */
+      journey.classList.toggle("visible", y0 > vh * 0.55);
+      /* pozvolný sestup viewportem + vlnění letu a mírné naklápění */
+      const yPx = vh * (0.14 + 0.5 * p);
+      const swayX = Math.sin(p * Math.PI * 3) * 14;
+      const rot = -6 + Math.sin(p * Math.PI * 5) * 5;
+      journey.style.transform = "translate3d(" + swayX.toFixed(1) + "px, " + yPx.toFixed(1) + "px, 0) rotate(" + rot.toFixed(2) + "deg)";
+      /* fáze příběhu: známka → razítko → adresa → doručeno */
+      journey.classList.toggle("s1", p > 0.22);
+      journey.classList.toggle("s2", p > 0.46);
+      journey.classList.toggle("s3", p > 0.66);
+      journey.classList.toggle("s4", p > 0.92);
+      /* pravá ulička: letadlo klesá po trase a rozsvěcí milníky */
+      if (route) {
+        route.classList.toggle("visible", y0 > vh * 0.55);
+        route.classList.toggle("final", p > 0.93);
+        const planeTop = 10 + p * 76;
+        const darkRects = darkSections.map((el) => el.getBoundingClientRect());
+        /* směr letu podle směru scrollu */
+        if (y0 - lastScrollY > 1) planeDir = 1;
+        else if (y0 - lastScrollY < -1) planeDir = -1;
+        lastScrollY = y0;
+        if (routePlane) {
+          const tilt = Math.sin(p * Math.PI * 6) * 7;
+          const py = vh * planeTop / 100;
+          routePlane.style.transform = "translateY(" + py.toFixed(1) + "px)";
+          routePlane.classList.toggle("up", planeDir === -1);
+          /* letadlo nad tmavou sekcí přepnout do světlých barev */
+          routePlane.classList.toggle("on-dark", darkRects.some((r) => py + 20 >= r.top && py + 20 <= r.bottom));
+          if (routePlaneSvg) routePlaneSvg.style.transform = "rotate(" + (planeDir === 1 ? 180 + tilt : tilt).toFixed(2) + "deg)";
+        }
+        if (routeLine) routeLine.style.strokeDashoffset = (-(y0 * 0.12) % 22).toFixed(1);
+        /* milníky nad tmavou sekcí přepnout do světlých barev */
+        waypoints.forEach((wp) => {
+          wp.el.classList.toggle("hit", planeTop >= wp.top);
+          const sy = vh * wp.top / 100;
+          wp.el.classList.toggle("on-dark", darkRects.some((r) => sy >= r.top && sy <= r.bottom));
+        });
+      }
+    };
+    const updateAll = () => { updatePar(); decoTick(); journeyTick(); };
+    window.addEventListener("scroll", () => {
+      if (!ticking) { requestAnimationFrame(() => { updateAll(); }); ticking = true; }
+    }, { passive: true });
+    updateAll();
+
+    /* ---- parallax podle myši (jen desktop s kurzorem) ---- */
+    if (window.matchMedia("(hover: hover)").matches) {
+      const inners = document.querySelectorAll(".float-stamp .float-inner");
+      const seal = document.querySelector(".hero-seal");
+      let mx = 0, my = 0, mTicking = false;
+      const applyMouse = () => {
+        inners.forEach((el, i) => {
+          const depth = [22, 14, 30][i] || 16;
+          el.style.transform = "translate(" + (mx * depth).toFixed(1) + "px, " + (my * depth).toFixed(1) + "px)";
+        });
+        if (seal) seal.style.translate = (mx * -10).toFixed(1) + "px " + (my * -8).toFixed(1) + "px";
+        mTicking = false;
+      };
+      document.querySelector(".hero").addEventListener("mousemove", (e) => {
+        mx = e.clientX / window.innerWidth - 0.5;
+        my = e.clientY / window.innerHeight - 0.5;
+        if (!mTicking) { requestAnimationFrame(applyMouse); mTicking = true; }
+      }, { passive: true });
+    }
+  } else if (progressBar) {
+    window.addEventListener("scroll", () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0).toFixed(4) + ")";
+    }, { passive: true });
+  }
+
+  /* ---- lightbox alba ---- */
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbCap = document.getElementById("lbCap");
+  const lbClose = document.getElementById("lbClose");
+  const openLb = (item) => {
+    const img = item.querySelector("img");
+    const cap = item.querySelector("figcaption");
+    lbImg.src = img.dataset.full || img.src;
+    lbImg.alt = img.alt;
+    lbCap.textContent = cap ? cap.textContent : "";
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+  };
+  const closeLb = () => {
+    lb.classList.remove("open");
+    document.body.style.overflow = "";
+  };
+  document.querySelectorAll(".album-item").forEach((item) => {
+    item.addEventListener("click", () => openLb(item));
+    item.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(item); }
+    });
+  });
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target === lbImg) closeLb(); });
+  lbClose.addEventListener("click", closeLb);
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+
+  /* ---- přehrávač kapitol vyprávění ---- */
+  const chapAudio = document.getElementById("chapAudio");
+  const chaps = document.querySelectorAll(".chap");
+  if (chapAudio && chaps.length) {
+    let current = null;
+    const stopAll = () => {
+      chaps.forEach((c) => {
+        c.classList.remove("playing");
+        c.querySelector(".chap-btn").textContent = "▶";
+      });
+    };
+    const toggle = (chap) => {
+      if (current === chap && !chapAudio.paused) {
+        chapAudio.pause();
+        chap.classList.remove("playing");
+        chap.querySelector(".chap-btn").textContent = "▶";
+        return;
+      }
+      if (current !== chap) {
+        stopAll();
+        chaps.forEach((c) => { if (c !== chap) c.querySelector(".chap-progress").style.width = "0"; });
+        chapAudio.src = chap.dataset.src;
+        current = chap;
+      }
+      chapAudio.play();
+      chap.classList.add("playing");
+      chap.querySelector(".chap-btn").textContent = "❚❚";
+    };
+    chaps.forEach((chap) => {
+      chap.addEventListener("click", () => toggle(chap));
+      chap.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(chap); }
+      });
+    });
+    chapAudio.addEventListener("timeupdate", () => {
+      if (current && chapAudio.duration) {
+        current.querySelector(".chap-progress").style.width = (chapAudio.currentTime / chapAudio.duration * 100).toFixed(1) + "%";
+      }
+    });
+    chapAudio.addEventListener("ended", () => {
+      if (current) {
+        current.classList.remove("playing");
+        current.querySelector(".chap-btn").textContent = "▶";
+        current.querySelector(".chap-progress").style.width = "0";
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
