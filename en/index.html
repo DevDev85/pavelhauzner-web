@@ -1136,6 +1136,9 @@ section { position: relative; }
   .reveal { opacity: 1; transform: none; }
 }
 
+/* obrázky s width/height atributy: drží poměr stran, atributy jen rezervují místo */
+img[width][height] { height: auto; max-width: 100%; }
+
 /* ============================================================
    MODERNÍ VRSTVA — glass, hloubka ostrosti, animace, symetrie
    ============================================================ */
