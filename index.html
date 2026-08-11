@@ -1141,6 +1141,63 @@ section { position: relative; }
 img[width][height] { height: auto; max-width: 100%; }
 
 /* ============================================================
+   MOBILNÍ MENU
+   ============================================================ */
+.nav-burger { display: none; }
+@media (max-width: 900px) {
+  .nav-burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: 0;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 96;
+    position: relative;
+  }
+  .nav-burger span {
+    display: block;
+    width: 26px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--ink);
+    transition: transform .35s cubic-bezier(.2,.7,.3,1), opacity .3s ease;
+  }
+  .nav-burger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .nav-burger.open span:nth-child(2) { opacity: 0; }
+  .nav-burger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+  .nav-links {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    background: rgba(244,237,221,.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    z-index: 94;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-2.5%);
+    transition: opacity .4s ease, transform .45s cubic-bezier(.2,.7,.3,1);
+  }
+  .nav-links::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 10px;
+    background: repeating-linear-gradient(-45deg, var(--red) 0 18px, var(--paper-card) 18px 36px, var(--blue) 36px 54px, var(--paper-card) 54px 72px);
+  }
+  .nav-links.open { opacity: 1; pointer-events: auto; transform: none; }
+  .nav-links a { font-size: 15px; letter-spacing: .32em; }
+  .nav-links a.lang-switch { margin-left: 0; margin-top: 8px; }
+}
+
+/* ============================================================
    MODERNÍ VRSTVA — glass, hloubka ostrosti, animace, symetrie
    ============================================================ */
 
@@ -1923,7 +1980,7 @@ section > .wrap { position: relative; z-index: 1; }
 
 <nav id="nav" aria-label="Hlavní navigace">
   <a class="nav-brand" href="#top"><span class="nav-name">Pavel Hauzner <span class="nav-years">✦ 1936–2022</span></span><span class="nav-sub">filatelista ✦ pamětník ✦ soudní znalec</span></a>
-  <div class="nav-links">
+  <div class="nav-links" id="navLinks">
     <a href="#pribeh">Příběh</a>
     <a href="#kapitoly">Vzpomínky</a>
     <a href="#album">Album</a>
@@ -1933,6 +1990,9 @@ section > .wrap { position: relative; z-index: 1; }
     <a href="#prameny">Prameny</a>
     <a href="en/" class="lang-switch" title="English version"><svg class="flag" viewBox="0 0 22 15" xmlns="http://www.w3.org/2000/svg"><rect width="22" height="15" fill="#1a3668"/><path d="M0 0 L22 15 M22 0 L0 15" stroke="#fff" stroke-width="3.4"/><path d="M0 0 L22 15 M22 0 L0 15" stroke="#C8102E" stroke-width="1.4"/><path d="M11 0 V15 M0 7.5 H22" stroke="#fff" stroke-width="5.4"/><path d="M11 0 V15 M0 7.5 H22" stroke="#C8102E" stroke-width="3"/></svg>EN</a>
   </div>
+  <button class="nav-burger" id="navBurger" aria-label="Otevřít menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <!-- ============================ HERO ============================ -->
@@ -2921,6 +2981,38 @@ section > .wrap { position: relative; z-index: 1; }
   const onScrollNav = () => nav.classList.toggle("scrolled", window.scrollY > 40);
   window.addEventListener("scroll", onScrollNav, { passive: true });
   onScrollNav();
+
+  /* ---- mobilní menu ---- */
+  const burger = document.getElementById("navBurger");
+  const navLinksEl = document.querySelector(".nav-links");
+  if (burger && navLinksEl) {
+    const closeMenu = () => {
+      burger.classList.remove("open");
+      navLinksEl.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    };
+    burger.addEventListener("click", () => {
+      const open = !navLinksEl.classList.contains("open");
+      burger.classList.toggle("open", open);
+      navLinksEl.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+    });
+    navLinksEl.querySelectorAll("a").forEach((a) => a.addEventListener("click", (e) => {
+      const href = a.getAttribute("href") || "";
+      closeMenu();
+      if (href.startsWith("#")) {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) setTimeout(() => {
+          target.scrollIntoView({ behavior: "smooth" });
+          history.pushState(null, "", href);
+        }, 80);
+      }
+    }));
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+  }
 
   /* ---- reveal prvků ---- */
   const io = new IntersectionObserver((entries) => {
